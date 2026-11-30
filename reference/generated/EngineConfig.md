@@ -6,11 +6,11 @@ mcrf:
     - EngineConfig
   diataxis: reference
   source: generated
-  verified: 0.3.6
+  verified: 0.4.0
   verified_commit: ""
 ---
 
-# EngineConfig {% include api_badge.html kind="added" version="0.3.4-dev" %}
+# EngineConfig {% include api_badge.html kind="added" version="0.3.4-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
 
 {% raw %}EngineConfig()
 
@@ -30,7 +30,8 @@ Properties:
     interactive (bool, read-only): True with -i.
     screenshot_path (str | None, read-only): The --screenshot path, or None.
     exit_on_exception (bool): Whether the first uncaught exception in a Python callback
-        ends the process. False with --continue-after-exceptions. Assign a bool.
+        fails the run: step()/advance() re-raise it, the windowed loop exits 1.
+        False with --continue-after-exceptions (printed, run goes on). Assign a bool.
 
 Example:
     if mcrfpy.config.exit_on_exception:
@@ -43,7 +44,7 @@ Example:
 | --- | --- |
 | `audio_enabled` {% include api_badge.html kind="added" version="0.3.4-dev" %} | {% raw %}False after --audio-off, or --headless without --audio-on (bool, read-only).{% endraw %} |
 | `exec_scripts` {% include api_badge.html kind="added" version="0.3.4-dev" %} | {% raw %}The --exec scripts in command-line order (tuple[str], read-only).{% endraw %} |
-| `exit_on_exception` {% include api_badge.html kind="added" version="0.3.4-dev" %} | {% raw %}Whether an uncaught exception in a Python callback ends the process (bool). False with --continue-after-exceptions. Assign a bool; anything else raises TypeError.{% endraw %} |
+| `exit_on_exception` {% include api_badge.html kind="added" version="0.3.4-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %} | {% raw %}Whether an uncaught exception in a Python callback fails the run (bool, read when the exception happens). True: inside a frame the exception stops it and is re-raised by step()/advance() (windowed: printed once, exit status 1); outside a frame it is printed and the exit status becomes 1. False (--continue-after-exceptions): each exception is printed and the run goes on. Assign a bool; anything else raises TypeError.{% endraw %} |
 | `headless` {% include api_badge.html kind="added" version="0.3.4-dev" %} | {% raw %}True when running without a window, --headless (bool, read-only).{% endraw %} |
 | `interactive` {% include api_badge.html kind="added" version="0.3.4-dev" %} | {% raw %}True with -i (bool, read-only).{% endraw %} |
 | `run_forever` {% include api_badge.html kind="added" version="0.3.4-dev" %} | {% raw %}True with --run-forever (bool, read-only).{% endraw %} |

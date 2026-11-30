@@ -6,7 +6,7 @@ mcrf:
     - Module Functions
   diataxis: reference
   source: generated
-  verified: 0.3.6
+  verified: 0.4.0
   verified_commit: ""
 ---
 
@@ -14,7 +14,7 @@ mcrf:
 
 Top-level functions in the `mcrfpy` module.
 
-## `mcrfpy.advance(ms: int) -> int` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+## `mcrfpy.advance(ms: int) -> int` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
 
 {% raw %}advance(ms: int) -> int
 
@@ -45,7 +45,7 @@ Raises:
     OverflowError: ms would carry the clock past its int-millisecond range
 
 Raises:
-    RuntimeError: Called from a background thread that currently holds mcrfpy.lock(), from a thread that does not drive the clock, or from inside a running frame (any callback, headless or windowed); see step(). A callback's sys.exit() ends advance() with the SystemExit, as for step().
+    RuntimeError: Called from a background thread that currently holds mcrfpy.lock(), from a thread that does not drive the clock, or from inside a running frame (any callback, headless or windowed); see step(). A callback's sys.exit() ends advance() with the SystemExit, and a callback's uncaught exception with that exception (no later frame runs), as for step().
 
 See also: The frame barrier: rules, budget, and failure modes (docs/frame-lock.md)
 {% endraw %}
@@ -283,7 +283,7 @@ Note:
     Benchmark filename is auto-generated from PID and timestamp. Use end_benchmark() to stop and get filename.
 {% endraw %}
 
-## `mcrfpy.step(dt: float = None) -> float` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+## `mcrfpy.step(dt: float = None) -> float` {% include api_badge.html kind="changed" version="0.3.7-dev" %}
 
 {% raw %}step(dt: float = None) -> float
 
@@ -321,6 +321,9 @@ Raises:
 
 Note:
     sys.exit() raised in a callback during the frame does not finalize the interpreter mid-frame: the frame stops dispatching and unwinds, and step() re-raises the SystemExit to its caller (#557). If a background thread drives the clock, that caller is the thread, and, as for any SystemExit outside the main thread, it only ends that thread. A sys.exit() raised in a callback dispatched for another thread (one holding mcrfpy.lock() that called automation.*) is not raised there: it is deferred to the clock owner, which exits the process when its frame unwinds. Under -i, as for a top-level sys.exit() in this engine, a callback's sys.exit() is printed and the game carries on.
+
+Raises:
+    Exception: Whatever a callback in the frame raised and did not catch, the original exception with its traceback and a note naming the callback kind (#569). The frame stops at it. Not in continue mode (mcrfpy.config.exit_on_exception False), where it is printed and the frame goes on.
 
 See also: The frame barrier: rules, budget, and failure modes (docs/frame-lock.md)
 {% endraw %}

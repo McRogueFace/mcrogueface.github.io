@@ -6,17 +6,18 @@ mcrf:
     - InputState
   diataxis: reference
   source: generated
-  verified: 0.3.6
+  verified: 0.4.0
   verified_commit: ""
 ---
 
-# InputState
+# InputState {% include api_badge.html kind="changed" version="0.3.7-dev" %}
 
-{% raw %}Enum representing input event states (pressed/released).
+{% raw %}Enum representing input event states (pressed/released/repeated).
 
 Values:
     PRESSED: Key or button was pressed
     RELEASED: Key or button was released
+    REPEATED: Held key auto-repeated (keyboard events only; a fresh press is PRESSED)
 {% endraw %}
 
 ## Properties

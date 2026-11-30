@@ -6,11 +6,11 @@ mcrf:
     - GridView
   diataxis: reference
   source: generated
-  verified: 0.3.6
+  verified: 0.4.0
   verified_commit: ""
 ---
 
-# GridView {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+# GridView {% include api_badge.html kind="changed" version="0.3.7-dev" %}
 
 {% raw %}Grid(grid_size=None, pos=None, size=None, texture=None, **kwargs)
 
@@ -26,7 +26,8 @@ Args:
     pos (tuple): Position as (x, y). Default: (0, 0)
     size (tuple): Size as (w, h). Default: the whole map at 1:1 (grid_size x
         cell_size), following the cell size if it changes.
-    texture (Texture): Tile texture atlas; its sprite size is the cell size.
+    texture (Texture): Tile texture atlas; cell_size follows its sprite size
+        (also when texture is set later) unless cell_size is assigned.
         Default: None -- assigned mcrfpy.default_texture (with a
         TextureWarning) when the grid is first drawn.
 
@@ -81,7 +82,7 @@ Keyword Args:
 | `rotation` | {% raw %}Rotation angle in degrees (clockwise around origin). Animatable property.{% endraw %} |
 | `shader` | {% raw %}Shader for GPU visual effects (Shader or None). When set, the drawable is rendered through the shader program. Set to None to disable shader effects.{% endraw %} |
 | `size` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Size of the grid widget in pixels as (w, h) (Vector). This is the viewport, not the map: the map's dimensions are grid_size.{% endraw %} |
-| `texture` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}The GridData's tile atlas (Texture \| None); setting it sets the data's. Layers and entities with no texture of their own draw with it.{% endraw %} |
+| `texture` {% include api_badge.html kind="changed" version="0.3.7-dev" %} | {% raw %}The GridData's tile atlas (Texture \| None); setting it sets the data's. Layers and entities with no texture of their own draw with it. Setting one sets cell_size to its sprite size unless cell_size was assigned; a view left at its default size follows the cells, grid_size does not change.{% endraw %} |
 | `uniforms` | {% raw %}Collection of shader uniforms (read-only access to collection). Set uniforms via dict-like syntax: drawable.uniforms['name'] = value. Supports float, vec2/3/4 tuples, PropertyBinding, and CallableBinding.{% endraw %} |
 | `vert_margin` | {% raw %}Vertical margin override (float, 0 = use general margin). Invalid for horizontally-centered alignments (CENTER_LEFT, CENTER_RIGHT, CENTER).{% endraw %} |
 | `visible` | {% raw %}Whether the object is visible (bool). Invisible objects are not rendered or clickable.{% endraw %} |

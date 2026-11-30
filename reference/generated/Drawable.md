@@ -6,7 +6,7 @@ mcrf:
     - Drawable
   diataxis: reference
   source: generated
-  verified: 0.3.6
+  verified: 0.4.0
   verified_commit: ""
 ---
 

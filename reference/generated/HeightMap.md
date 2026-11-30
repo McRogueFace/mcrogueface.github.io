@@ -6,7 +6,7 @@ mcrf:
     - HeightMap
   diataxis: reference
   source: generated
-  verified: 0.3.6
+  verified: 0.4.0
   verified_commit: ""
 ---
 
@@ -192,42 +192,42 @@ Raises:
     ValueError: min > max
 {% endraw %}
 
-### `dig_bezier(points: tuple, start_radius: float, end_radius: float, start_height: float, end_height: float) -> HeightMap`
+### `dig_bezier(points: tuple, start_radius: float, end_radius: float, start_height: float, end_height: float) -> HeightMap` {% include api_badge.html kind="changed" version="0.3.7-dev" %}
 
 {% raw %}dig_bezier(points: tuple, start_radius: float, end_radius: float, start_height: float, end_height: float) -> HeightMap
 
-Construct a canal along a cubic Bezier curve with specified heights.
+Dig a flat-bottomed channel along a cubic Bezier curve. Along the curve the radius and floor height run linearly from start_* to end_*; every cell within the radius that is above the floor height is lowered to it.
 
 Args:
     points: Four control points as ((x0,y0), (x1,y1), (x2,y2), (x3,y3))
-    start_radius: Radius at start of path
-    end_radius: Radius at end of path
-    start_height: Target height at start of path
-    end_height: Target height at end of path
+    start_radius: Channel radius at the start of the path
+    end_radius: Channel radius at the end of the path
+    start_height: Channel floor height at the start of the path (an absolute height, any sign)
+    end_height: Channel floor height at the end of the path
 
 Returns:
     HeightMap: self, for method chaining
 
 Note:
-    Only lowers cells; cells below target height are unchanged
+    Only lowers cells: a cell already at or below the floor is unchanged, never raised. Where the channel overlaps itself the lower floor wins.
 {% endraw %}
 
-### `dig_hill(center, radius: float, target_height: float) -> HeightMap`
+### `dig_hill(center, radius: float, target_height: float) -> HeightMap` {% include api_badge.html kind="changed" version="0.3.7-dev" %}
 
 {% raw %}dig_hill(center, radius: float, target_height: float) -> HeightMap
 
-Construct a pit or crater with the specified center height.
+Dig a flat-bottomed pit: every cell closer than radius to center that is above target_height is lowered to target_height.
 
 Args:
     center: Center position as (x, y) tuple, list, or Vector
-    radius: Radius of the crater in cells
-    target_height: Height at the center of the pit
+    radius: Radius of the pit in cells
+    target_height: Floor height of the pit (an absolute height, any sign)
 
 Returns:
     HeightMap: self, for method chaining
 
 Note:
-    Only lowers cells; cells below target_height are unchanged
+    Only lowers cells: a cell already at or below target_height is unchanged, never raised. To raise terrain, use add_hill.
 {% endraw %}
 
 ### `fill(value: float, *, pos=None, size=None) -> HeightMap`
@@ -504,31 +504,45 @@ Returns:
     HeightMap: self, for method chaining
 {% endraw %}
 
-### `sparse_kernel(weights: dict[tuple[int, int], float]) -> HeightMap`
+### `sparse_kernel(weights: dict[tuple[int, int], float], *, normalize: bool = True) -> HeightMap` {% include api_badge.html kind="changed" version="0.3.7-dev" %}
 
-{% raw %}sparse_kernel(weights: dict[tuple[int, int], float]) -> HeightMap
+{% raw %}sparse_kernel(weights: dict[tuple[int, int], float], *, normalize: bool = True) -> HeightMap
 
 Apply sparse convolution kernel, returning a NEW HeightMap with results.
 
 Args:
     weights: Dict mapping (dx, dy) offsets to weight values
+    normalize: Divide each cell by the sum of its in-bounds weights (default True). False applies the weights as given; out-of-bounds neighbours contribute 0
 
 Returns:
     HeightMap: new heightmap with convolution result
+
+Raises:
+    ValueError: normalize is True and a cell's in-bounds weights sum to zero (e.g. an edge-detect kernel); pass normalize=False
+
+Raises:
+    OverflowError: A result value is not finite
 {% endraw %}
 
-### `sparse_kernel_from(source: HeightMap, weights: dict[tuple[int, int], float]) -> None`
+### `sparse_kernel_from(source: HeightMap, weights: dict[tuple[int, int], float], *, normalize: bool = True) -> None` {% include api_badge.html kind="changed" version="0.3.7-dev" %}
 
-{% raw %}sparse_kernel_from(source: HeightMap, weights: dict[tuple[int, int], float]) -> None
+{% raw %}sparse_kernel_from(source: HeightMap, weights: dict[tuple[int, int], float], *, normalize: bool = True) -> None
 
-Apply sparse convolution from source heightmap into self (for reusing destination buffers).
+Apply sparse convolution from source heightmap into self (for reusing destination buffers). On error self is left unchanged.
 
 Args:
     source: Source HeightMap to convolve from
     weights: Dict mapping (dx, dy) offsets to weight values
+    normalize: Divide each cell by the sum of its in-bounds weights (default True). False applies the weights as given; out-of-bounds neighbours contribute 0
 
 Returns:
     None
+
+Raises:
+    ValueError: normalize is True and a cell's in-bounds weights sum to zero (e.g. an edge-detect kernel); pass normalize=False
+
+Raises:
+    OverflowError: A result value is not finite
 {% endraw %}
 
 ### `subtract(other: HeightMap, *, pos=None, source_pos=None, size=None) -> HeightMap`

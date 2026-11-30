@@ -6,11 +6,11 @@ mcrf:
     - GridData
   diataxis: reference
   source: generated
-  verified: 0.3.6
+  verified: 0.4.0
   verified_commit: ""
 ---
 
-# GridData {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+# GridData {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
 
 {% raw %}GridData(grid_size=None, texture=None, layers=None)
 
@@ -33,7 +33,7 @@ GridData; reach it with `grid.grid_data`.
 
 Args:
     grid_size (tuple): Grid dimensions as (grid_w, grid_h). Default: (2, 2)
-    texture (Texture): Tile atlas; its sprite size fills cell_size. Default:
+    texture (Texture): Tile atlas; cell_size follows its sprite size. Default:
         None (needs no display; the first view to draw it assigns
         mcrfpy.default_texture, with a TextureWarning).
     layers (list): ColorLayer/TileLayer objects. Omit for a default
@@ -45,7 +45,8 @@ Attributes:
     texture (Texture | None): Tile atlas. Layers and entities with no
         texture of their own draw with it.
     cell_size (Vector): Pixels per cell for every tile<->pixel conversion.
-        Unset: the texture's sprite size, or 1x1 with no texture.
+        Follows the texture's sprite size until assigned (1x1 with no
+        texture); an assigned size is kept when the texture changes.
     cell_width, cell_height (int): Components of cell_size
     entities (EntityCollection): Entities on this map
     layers (tuple, read-only): Layers sorted by z_index
@@ -57,7 +58,7 @@ Attributes:
 | Property | Description |
 | --- | --- |
 | `cell_height` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}cell_size.y (int).{% endraw %} |
-| `cell_size` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Pixels per cell, used by every tile<->pixel conversion: entity x/y/pos and a view's camera (Vector). Unset, it reads the texture's sprite size, or 1x1 with no texture. Assign whole pixels to set it, or None to unset it. Changing it keeps each view's camera on the same cells.{% endraw %} |
+| `cell_size` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %} | {% raw %}Pixels per cell, used by every tile<->pixel conversion: entity x/y/pos and a view's camera (Vector). Until assigned it follows the texture: each texture set (at construction or later) makes it that texture's sprite size; with no texture ever, 1x1. Assigning whole pixels (here or to cell_width/cell_height) fixes it, and later textures keep it; assigning None follows the texture again. Changing it keeps each view's camera on the same cells.{% endraw %} |
 | `cell_width` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}cell_size.x (int).{% endraw %} |
 | `dijkstra_cache_budget` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Bytes of Dijkstra distance field get_dijkstra_map() may keep cached (int, default 256 MiB; each map costs 4 bytes per cell). Least recently used maps are evicted past it; the most recent one is always kept. Lowering it evicts at once.{% endraw %} |
 | `dijkstra_cache_bytes` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Bytes of Dijkstra distance field currently cached (int, read-only). Compare with dijkstra_cache_budget.{% endraw %} |
@@ -68,7 +69,7 @@ Attributes:
 | `grid_size` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Grid dimensions as (grid_w, grid_h) (Vector, read-only).{% endraw %} |
 | `grid_w` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Grid width in cells (int, read-only).{% endraw %} |
 | `layers` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Tuple of grid layers sorted by z_index (tuple, read-only). Contains ColorLayer and TileLayer objects.{% endraw %} |
-| `texture` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}Tile atlas for this map (Texture \| None). Layers and entities with no texture of their own draw with it, so assigning it restyles them. Setting one fills an unset cell_size; removing it (None) leaves cell_size as it is.{% endraw %} |
+| `texture` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %} | {% raw %}Tile atlas for this map (Texture \| None). Layers and entities with no texture of their own draw with it, so assigning it restyles them. Setting one sets cell_size to its sprite size unless cell_size was assigned; removing it (None) leaves cell_size as it is. grid_size never changes.{% endraw %} |
 
 ## Methods
 

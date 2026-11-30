@@ -6,7 +6,7 @@ mcrf:
     - Window
   diataxis: reference
   source: generated
-  verified: 0.3.6
+  verified: 0.4.0
   verified_commit: ""
 ---
 
@@ -62,11 +62,11 @@ Note:
     This is a class method. Call as Window.get(). There is only one window instance per application.
 {% endraw %}
 
-### `screenshot(filename: str = None) -> bytes | None` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `screenshot(filename: str = None) -> bytes | None` {% include api_badge.html kind="changed" version="0.3.7-dev" %}
 
 {% raw %}screenshot(filename: str = None) -> bytes | None
 
-Take a screenshot of the current window contents.
+Render the current state and capture it at the window's resolution.
 
 Args:
     filename: Optional path to save screenshot. If omitted, returns raw RGBA bytes.
@@ -75,5 +75,5 @@ Returns:
     bytes | None: Raw RGBA pixel data if no filename given, otherwise None after saving
 
 Note:
-    Taken at the actual window resolution. Captures the last complete frame, never a mid-frame render: a second call after changing objects, with no frame in between, returns the same image, and in a Timer callback you get the previous frame. If no frame has been rendered yet in this process, the first call renders one, so a script that builds a scene and shoots at once gets the scene. Headless step() and advance() do not draw: a headless screenshot after a step draws the scene as it is at the time of the shot, and further calls with no step in between return that image again. Raises RuntimeError if called while a frame is being rendered (e.g. from a warnings hook): there is no complete frame yet.
+    Taken at the actual window resolution (headless: the game resolution). Draw, then capture: every call renders the scene as it is at that moment into an offscreen target and saves that, synchronously, wherever it is called -- inside a Timer or other callback or outside one, headless or windowed alike. A capture inside a callback includes that callback's changes so far; two calls with a change in between give two different images. It advances no simulation time and does not touch the window; the profiler overlay and ImGui console are not in it. Each call costs one render. Raises RuntimeError if called while a frame is being rendered (e.g. from a warnings hook): there is no complete frame yet.
 {% endraw %}

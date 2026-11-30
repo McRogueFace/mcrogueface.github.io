@@ -6,11 +6,11 @@ mcrf:
     - MouseButton
   diataxis: reference
   source: generated
-  verified: 0.3.6
+  verified: 0.4.0
   verified_commit: ""
 ---
 
-# MouseButton
+# MouseButton {% include api_badge.html kind="changed" version="0.3.7-dev" %}
 
 {% raw %}Enum representing mouse buttons and scroll wheel.
 
@@ -22,6 +22,8 @@ Values:
     X2: Extra mouse button 2
     SCROLL_UP: Scroll wheel up
     SCROLL_DOWN: Scroll wheel down
+    SCROLL_LEFT: Horizontal scroll wheel left
+    SCROLL_RIGHT: Horizontal scroll wheel right
 {% endraw %}
 
 ## Properties
