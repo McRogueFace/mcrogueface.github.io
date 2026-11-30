@@ -148,7 +148,7 @@ move_map = {
 }
 
 def handle_key(key, action):
-    if action != mcrfpy.InputState.PRESSED:
+    if action == mcrfpy.InputState.RELEASED:  # PRESSED and REPEATED: a held key keeps moving (#549)
         return
     if key in move_map:
         dx, dy = move_map[key]
@@ -174,7 +174,7 @@ For visual smoothness, animate the entity's draw position, `draw_pos`, in tiles:
 <!-- snippet: 349_grid_interaction_patterns_8 region=smooth -->
 ```python
 def handle_key(key, action):
-    if action != mcrfpy.InputState.PRESSED:
+    if action == mcrfpy.InputState.RELEASED:  # PRESSED and REPEATED: a held key keeps moving (#549)
         return
     if key in move_map:
         dx, dy = move_map[key]
