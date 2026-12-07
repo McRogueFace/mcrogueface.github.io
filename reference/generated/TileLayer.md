@@ -6,11 +6,11 @@ mcrf:
     - TileLayer
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# TileLayer {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+# TileLayer
 
 {% raw %}TileLayer(name=None, z_index=-1, texture=None, grid_size=None, grid=None)
 
@@ -73,13 +73,13 @@ Example:
 | `grid` | {% raw %}Parent Grid or None (Grid \| None). Setting manages layer association and handles lazy allocation.{% endraw %} |
 | `grid_size` | {% raw %}Layer dimensions as (width, height) tuple (tuple, read-only).{% endraw %} |
 | `name` | {% raw %}Layer name (str, read-only). Used for Grid.layer(name) lookup.{% endraw %} |
-| `texture` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}This layer's own tile atlas (Texture \| None). None: it draws with its grid's texture, looked up each time it's drawn. Assign None to inherit again.{% endraw %} |
+| `texture` | {% raw %}This layer's own tile atlas (Texture \| None). None: it draws with its grid's texture, looked up each time it's drawn. Assign None to inherit again.{% endraw %} |
 | `visible` | {% raw %}Whether the layer is rendered (bool).{% endraw %} |
 | `z_index` | {% raw %}Layer z-order (int). Negative values render below entities.{% endraw %} |
 
 ## Methods
 
-### `apply_ranges(source: HeightMap, ranges: list) -> TileLayer` {% include api_badge.html kind="changed" version="0.3.5-dev" %}
+### `apply_ranges(source: HeightMap, ranges: list) -> TileLayer`
 
 {% raw %}apply_ranges(source: HeightMap, ranges: list) -> TileLayer
 
@@ -99,7 +99,7 @@ Note:
     Cells not matching any range are left unchanged.
 {% endraw %}
 
-### `apply_threshold(source: HeightMap, range: tuple, tile: int) -> TileLayer` {% include api_badge.html kind="changed" version="0.3.5-dev" %}
+### `apply_threshold(source: HeightMap, range: tuple, tile: int) -> TileLayer`
 
 {% raw %}apply_threshold(source: HeightMap, range: tuple, tile: int) -> TileLayer
 
@@ -117,7 +117,7 @@ Note:
     Any int is stored. An index outside 0 to sprite_count-1 is not rendered (like -1); one above the highest sprite index of a known texture also warns (TextureWarning).
 {% endraw %}
 
-### `at(pos: tuple | Vector) or (x: int, y: int) -> int` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `at(pos: tuple | Vector) or (x: int, y: int) -> int`
 
 {% raw %}at(pos: tuple | Vector) or (x: int, y: int) -> int
 
@@ -146,7 +146,7 @@ Note:
 See also: Bulk-edit convention (#328) (docs/api-stability.md)
 {% endraw %}
 
-### `fill(index: int) -> None` {% include api_badge.html kind="changed" version="0.3.5-dev" %}
+### `fill(index: int) -> None`
 
 {% raw %}fill(index: int) -> None
 
@@ -159,7 +159,7 @@ Note:
     Any int is stored. An index outside 0 to sprite_count-1 is not rendered (like -1); one above the highest sprite index of a known texture also warns (TextureWarning).
 {% endraw %}
 
-### `fill_rect(pos: tuple, size: tuple, index: int) -> None` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `fill_rect(pos: tuple, size: tuple, index: int) -> None`
 
 {% raw %}fill_rect(pos: tuple, size: tuple, index: int) -> None
 
@@ -174,7 +174,7 @@ Note:
     Any int is stored. An index outside 0 to sprite_count-1 is not rendered (like -1); one above the highest sprite index of a known texture also warns (TextureWarning).
 {% endraw %}
 
-### `set(pos, index: int) -> None` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `set(pos, index: int) -> None`
 
 {% raw %}set(pos, index: int) -> None
 

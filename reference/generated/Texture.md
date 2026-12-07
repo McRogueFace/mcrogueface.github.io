@@ -6,20 +6,20 @@ mcrf:
     - Texture
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# Texture {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+# Texture {% include api_badge.html kind="changed" version="0.5.0-dev" %}
 
-{% raw %}Texture(filename: str, sprite_width: int = 0, sprite_height: int = 0, display_size: tuple = None, display_origin: tuple = None)
+{% raw %}Texture(filename: str, sprite_width: int, sprite_height: int, display_size: tuple = None, display_origin: tuple = None)
 
 A texture atlas for sprites and tiles.
 
 Args:
     filename: Path to an image file (PNG, BMP, etc.).
-    sprite_width: Width of each sprite cell in pixels (0 = full image).
-    sprite_height: Height of each sprite cell in pixels (0 = full image).
+    sprite_width: Width of each sprite cell in pixels (1 to the image width).
+    sprite_height: Height of each sprite cell in pixels (1 to the image height).
     display_size: Optional (w, h) actual content size within each cell.
     display_origin: Optional (x, y) content offset within each cell.
 
@@ -40,28 +40,28 @@ Font atlases (EXPERIMENTAL, not part of the 1.0 freeze; Texture.from_font, index
 
 | Property | Description |
 | --- | --- |
-| `ascent` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Pixels from the top of a cell to the text baseline (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
-| `box_tile` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Index of the box tile drawn for a codepoint the texture lacks; always 0 (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
-| `clipped` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Codepoints whose regular-face glyph was larger than the cell and was cut off (list[int], read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
+| `ascent` | {% raw %}Pixels from the top of a cell to the text baseline (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
+| `box_tile` | {% raw %}Index of the box tile drawn for a codepoint the texture lacks; always 0 (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
+| `clipped` | {% raw %}Codepoints whose regular-face glyph was larger than the cell and was cut off (list[int], read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
 | `display_height` | {% raw %}Display height of sprite content within each cell (int, read-only). Defaults to sprite_height.{% endraw %} |
 | `display_offset_x` | {% raw %}X offset of sprite content within each cell (int, read-only). Default 0.{% endraw %} |
 | `display_offset_y` | {% raw %}Y offset of sprite content within each cell (int, read-only). Default 0.{% endraw %} |
 | `display_width` | {% raw %}Display width of sprite content within each cell (int, read-only). Defaults to sprite_width.{% endraw %} |
-| `missing` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Codepoints requested from Texture.from_font that the (regular) font lacks (list[int], read-only, EXPERIMENTAL). They have no tile; index() returns 0 (the box tile). None on a texture not built by from_font.{% endraw %} |
+| `missing` | {% raw %}Codepoints requested from Texture.from_font that the (regular) font lacks (list[int], read-only, EXPERIMENTAL). They have no tile; index() returns 0 (the box tile). None on a texture not built by from_font.{% endraw %} |
 | `sheet_height` | {% raw %}Number of sprite rows in the texture sheet (int, read-only). Calculated as texture_height / sprite_height.{% endraw %} |
 | `sheet_width` | {% raw %}Number of sprite columns in the texture sheet (int, read-only). Calculated as texture_width / sprite_width.{% endraw %} |
 | `source` | {% raw %}Source filename path (str, read-only). The path used to load this texture.{% endraw %} |
 | `sprite_count` | {% raw %}Total number of sprites in the texture sheet (int, read-only). Equals sheet_width * sheet_height.{% endraw %} |
 | `sprite_height` | {% raw %}Height of each sprite in pixels (int, read-only). Specified during texture initialization.{% endraw %} |
 | `sprite_width` | {% raw %}Width of each sprite in pixels (int, read-only). Specified during texture initialization.{% endraw %} |
-| `strikethrough_position` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Pixels from the top of a cell to the top of the font's strike-through stripe (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
-| `strikethrough_thickness` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Thickness of the font's strike-through in pixels, at least 1 (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
-| `underline_position` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Pixels from the top of a cell to the top of the font's underline stripe (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
-| `underline_thickness` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Thickness of the font's underline in pixels, at least 1 (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
-| `variant_clipped` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}(codepoint, bold, italic) for each bold/italic glyph cut off by the cell (list[tuple[int, bool, bool]], read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
-| `variant_missing` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}(codepoint, bold, italic) for each codepoint a bold/italic face lacks (list[tuple[int, bool, bool]], read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
-| `variants` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}The faces in this atlas: 'regular', plus 'bold' and/or 'italic' when those fonts were given (tuple[str, ...], read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
-| `white_tile` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Index of the reserved solid white tile, for drawing backgrounds and lines as tinted quads (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
+| `strikethrough_position` | {% raw %}Pixels from the top of a cell to the top of the font's strike-through stripe (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
+| `strikethrough_thickness` | {% raw %}Thickness of the font's strike-through in pixels, at least 1 (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
+| `underline_position` | {% raw %}Pixels from the top of a cell to the top of the font's underline stripe (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
+| `underline_thickness` | {% raw %}Thickness of the font's underline in pixels, at least 1 (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
+| `variant_clipped` | {% raw %}(codepoint, bold, italic) for each bold/italic glyph cut off by the cell (list[tuple[int, bool, bool]], read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
+| `variant_missing` | {% raw %}(codepoint, bold, italic) for each codepoint a bold/italic face lacks (list[tuple[int, bool, bool]], read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
+| `variants` | {% raw %}The faces in this atlas: 'regular', plus 'bold' and/or 'italic' when those fonts were given (tuple[str, ...], read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
+| `white_tile` | {% raw %}Index of the reserved solid white tile, for drawing backgrounds and lines as tinted quads (int, read-only, EXPERIMENTAL). None on a texture not built by from_font.{% endraw %} |
 
 ## Methods
 
@@ -87,6 +87,38 @@ Raises:
 
 Note:
     This is a class method. Uses Porter-Duff 'over' alpha compositing.
+{% endraw %}
+
+### `copy() -> Texture`
+
+{% raw %}copy() -> Texture
+
+A new, independent texture with the same pixels and geometry (sprite size, display bounds, source, and a font atlas's tile tables).
+
+
+Returns:
+    Texture: a new texture that shares nothing with this one
+
+Raises:
+    RuntimeError: no display (#451)
+{% endraw %}
+
+### `cp437() -> str`
+
+*classmethod*
+
+{% raw %}cp437() -> str
+
+EXPERIMENTAL. Code page 437, the PC character set, as 256 characters in byte order: cp437()[b] is the character for byte b. Pass it as from_font's codepoints for an atlas of all of it; the engine font has every one, none clipped.
+
+
+Returns:
+    str: 0x01-0x1F and 0x7F are the PC's glyphs (smileys, card suits, arrows, house); 0x00 is U+2007 FIGURE SPACE, a blank
+
+Note:
+    This is a class method.
+
+See also: TerminalLayer guide: coverage (docs/terminal.md)
 {% endraw %}
 
 ### `from_bytes(data: bytes, width: int, height: int, sprite_width: int, sprite_height: int, name: str = '<generated>') -> Texture`
@@ -115,7 +147,7 @@ Note:
     This is a class method. Useful for procedurally generated textures.
 {% endraw %}
 
-### `from_font(font: Font, size: int, codepoints=[(0x20, 0x7E), (0x2500, 0x257F)], cell: tuple[int, int] = None, bold: Font = None, italic: Font = None) -> Texture` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `from_font(font: Font, size: int, codepoints=[(0x20, 0x7E), (0x2500, 0x257F)], cell: tuple[int, int] = None, bold: Font = None, italic: Font = None) -> Texture` {% include api_badge.html kind="changed" version="0.5.0-dev" %}
 
 *classmethod*
 
@@ -147,12 +179,12 @@ Note:
     Glyphs larger than the cell are clipped and listed in clipped (variant_clipped). Bold-italic is not a face of its own: index(..., bold=True, italic=True) gives the bold tile.
 
 Note:
-    Coverage: code page 437 is the baseline every font should convert cleanly; anything beyond it is an extra. Check the glyphs you plan to use (missing, clipped) and ship a prebuilt texture if a font does not convert cleanly.
+    Coverage: code page 437 (Texture.cp437()) is the baseline every font should convert cleanly; the engine font has all of it. Anything beyond it is an extra. Check the glyphs you plan to use (missing, clipped) and ship a prebuilt texture if a font does not convert cleanly.
 
 See also: TerminalLayer guide: building an atlas (docs/terminal.md)
 {% endraw %}
 
-### `glyph(tile: int) -> tuple[int, bool, bool] | None` {% include api_badge.html kind="added" version="0.3.7-dev" %}
+### `glyph(tile: int) -> tuple[int, bool, bool] | None`
 
 {% raw %}glyph(tile: int) -> tuple[int, bool, bool] | None
 
@@ -189,7 +221,7 @@ Note:
     Preserves alpha channel. Skips fully transparent pixels.
 {% endraw %}
 
-### `index(codepoint: str | int, bold: bool = False, italic: bool = False) -> int` {% include api_badge.html kind="added" version="0.3.7-dev" %}
+### `index(codepoint: str | int, bold: bool = False, italic: bool = False) -> int`
 
 {% raw %}index(codepoint: str | int, bold: bool = False, italic: bool = False) -> int
 
@@ -210,7 +242,7 @@ Raises:
     TypeError: codepoint is not a str or int
 {% endraw %}
 
-### `is_wide(codepoint: str | int) -> bool` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `is_wide(codepoint: str | int) -> bool`
 
 {% raw %}is_wide(codepoint: str | int) -> bool
 
@@ -224,4 +256,40 @@ Returns:
 
 Raises:
     ValueError: the texture was not built by from_font, or codepoint is invalid
+{% endraw %}
+
+### `pixels() -> bytes`
+
+{% raw %}pixels() -> bytes
+
+The texture's pixels as RGBA8 bytes, row-major from the top row down: pixel (x, y) is at offset (y * width + x) * 4.
+
+
+Returns:
+    bytes: a copy (never a live view), width * height * 4 long, where width = sheet_width * sprite_width and height = sheet_height * sprite_height for an evenly divided sheet
+
+Note:
+    Read from the texture's CPU copy of its pixels, so it works headless and on the web without reading the GPU back.
+{% endraw %}
+
+### `tinted(color: Color | tuple[int, int, int] | tuple[int, int, int, int] | str) -> Texture`
+
+{% raw %}tinted(color: Color | tuple[int, int, int] | tuple[int, int, int, int] | str) -> Texture
+
+A new texture with every pixel multiplied by color, channel by channel, alpha included: out = (src * color + 127) // 255. White becomes exactly color, grey keeps its shade, and anti-aliased edges keep their alpha. Colour a white or grey sheet with this; hsl_shift cannot, since grey has no hue.
+
+Args:
+    color: Anything Color() accepts: a Color, an (r, g, b[, a]) tuple of ints 0-255, or a colour name / '#hex' string
+
+Returns:
+    Texture: a new texture with the same geometry; this one is unchanged
+
+Raises:
+    TypeError: color is not a colour value
+
+Raises:
+    ValueError: a component is outside 0-255, or the colour name is unknown
+
+Raises:
+    RuntimeError: no display (#451)
 {% endraw %}

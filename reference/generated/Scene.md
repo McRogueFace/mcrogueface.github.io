@@ -6,11 +6,11 @@ mcrf:
     - Scene
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# Scene {% include api_badge.html kind="changed" version="0.3.4-dev" %}
+# Scene
 
 {% raw %}Scene(name: str)
 
@@ -64,7 +64,7 @@ Example:
 | `children` | {% raw %}UI element collection for this scene (UICollection, read-only). Use to add, remove, or iterate over UI elements. Changes are reflected immediately.{% endraw %} |
 | `name` | {% raw %}Scene name (str, read-only). Unique identifier for this scene.{% endraw %} |
 | `on_key` | {% raw %}Keyboard event handler (callable or None). Function receives (key: Key, action: InputState) for keyboard events. Set to None to remove the handler.{% endraw %} |
-| `on_text` {% include api_badge.html kind="added" version="0.3.4-dev" %} | {% raw %}Text-entry handler (callable or None). Function receives (text: str): the characters a key press typed, after keyboard layout, dead-key and IME processing (one UTF-8 str, normally a single code point). Separate from on_key, which reports physical keys; control characters (Enter, Backspace, Tab, Escape) are not text and arrive only through on_key. Set to None to remove the handler.{% endraw %} |
+| `on_text` | {% raw %}Text-entry handler (callable or None). Function receives (text: str): the characters a key press typed, after keyboard layout, dead-key and IME processing (one UTF-8 str, normally a single code point). Separate from on_key, which reports physical keys; control characters (Enter, Backspace, Tab, Escape) are not text and arrive only through on_key. Set to None to remove the handler.{% endraw %} |
 | `opacity` | {% raw %}Scene opacity (0.0-1.0). Applied to all UI elements during rendering.{% endraw %} |
 | `pos` | {% raw %}Scene position offset (Vector). Applied to all UI elements during rendering.{% endraw %} |
 | `registered` | {% raw %}Whether this scene is registered with the game engine (bool, read-only). Unregistered scenes still exist but won't receive lifecycle callbacks.{% endraw %} |
@@ -100,7 +100,7 @@ Note:
     Call this after window resize or when game_resolution changes. For responsive layouts, connect this to on_resize callback.
 {% endraw %}
 
-### `register() -> None` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `register() -> None`
 
 {% raw %}register() -> None
 

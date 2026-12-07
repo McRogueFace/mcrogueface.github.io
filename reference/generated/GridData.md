@@ -6,11 +6,11 @@ mcrf:
     - GridData
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# GridData {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+# GridData
 
 {% raw %}GridData(grid_size=None, texture=None, layers=None)
 
@@ -57,23 +57,23 @@ Attributes:
 
 | Property | Description |
 | --- | --- |
-| `cell_height` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}cell_size.y (int).{% endraw %} |
-| `cell_size` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %} | {% raw %}Pixels per cell, used by every tile<->pixel conversion: entity x/y/pos and a view's camera (Vector). Until assigned it follows the texture: each texture set (at construction or later) makes it that texture's sprite size; with no texture ever, 1x1. Assigning whole pixels (here or to cell_width/cell_height) fixes it, and later textures keep it; assigning None follows the texture again. Changing it keeps each view's camera on the same cells.{% endraw %} |
-| `cell_width` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}cell_size.x (int).{% endraw %} |
-| `dijkstra_cache_budget` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Bytes of Dijkstra distance field get_dijkstra_map() may keep cached (int, default 256 MiB; each map costs 4 bytes per cell). Least recently used maps are evicted past it; the most recent one is always kept. Lowering it evicts at once.{% endraw %} |
-| `dijkstra_cache_bytes` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Bytes of Dijkstra distance field currently cached (int, read-only). Compare with dijkstra_cache_budget.{% endraw %} |
-| `entities` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}EntityCollection of entities on this map (EntityCollection, read-only). Shared by every view of this data.{% endraw %} |
-| `fov` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}FOV algorithm for this map (FOV enum). Used by entity.updateVisibility() and layer methods when fov=None.{% endraw %} |
-| `fov_radius` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Default FOV radius for this map (int). Used when radius is not specified.{% endraw %} |
-| `grid_h` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Grid height in cells (int, read-only).{% endraw %} |
-| `grid_size` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Grid dimensions as (grid_w, grid_h) (Vector, read-only).{% endraw %} |
-| `grid_w` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Grid width in cells (int, read-only).{% endraw %} |
-| `layers` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Tuple of grid layers sorted by z_index (tuple, read-only). Contains ColorLayer and TileLayer objects.{% endraw %} |
-| `texture` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %} | {% raw %}Tile atlas for this map (Texture \| None). Layers and entities with no texture of their own draw with it, so assigning it restyles them. Setting one sets cell_size to its sprite size unless cell_size was assigned; removing it (None) leaves cell_size as it is. grid_size never changes.{% endraw %} |
+| `cell_height` | {% raw %}cell_size.y (int).{% endraw %} |
+| `cell_size` | {% raw %}Pixels per cell, used by every tile<->pixel conversion: entity x/y/pos and a view's camera (Vector). Until assigned it follows the texture: each texture set (at construction or later) makes it that texture's sprite size; with no texture ever, 1x1. Assigning whole pixels (here or to cell_width/cell_height) fixes it, and later textures keep it; assigning None follows the texture again. Changing it keeps each view's camera on the same cells.{% endraw %} |
+| `cell_width` | {% raw %}cell_size.x (int).{% endraw %} |
+| `dijkstra_cache_budget` | {% raw %}Bytes of Dijkstra distance field get_dijkstra_map() may keep cached (int, default 256 MiB; each map costs 4 bytes per cell). Least recently used maps are evicted past it; the most recent one is always kept. Lowering it evicts at once.{% endraw %} |
+| `dijkstra_cache_bytes` | {% raw %}Bytes of Dijkstra distance field currently cached (int, read-only). Compare with dijkstra_cache_budget.{% endraw %} |
+| `entities` | {% raw %}EntityCollection of entities on this map (EntityCollection, read-only). Shared by every view of this data.{% endraw %} |
+| `fov` | {% raw %}FOV algorithm for this map (FOV enum). Used by entity.updateVisibility() and layer methods when fov=None.{% endraw %} |
+| `fov_radius` | {% raw %}Default FOV radius for this map (int). Used when radius is not specified.{% endraw %} |
+| `grid_h` | {% raw %}Grid height in cells (int, read-only).{% endraw %} |
+| `grid_size` | {% raw %}Grid dimensions as (grid_w, grid_h) (Vector, read-only).{% endraw %} |
+| `grid_w` | {% raw %}Grid width in cells (int, read-only).{% endraw %} |
+| `layers` | {% raw %}Tuple of grid layers sorted by z_index (tuple, read-only). Contains ColorLayer and TileLayer objects.{% endraw %} |
+| `texture` | {% raw %}Tile atlas for this map (Texture \| None). Layers and entities with no texture of their own draw with it, so assigning it restyles them. Setting one sets cell_size to its sprite size unless cell_size was assigned; removing it (None) leaves cell_size as it is. grid_size never changes.{% endraw %} |
 
 ## Methods
 
-### `add_layer(layer: ColorLayer | TileLayer) -> ColorLayer | TileLayer` {% include api_badge.html kind="added" version="0.2.8-dev" %}
+### `add_layer(layer: ColorLayer | TileLayer) -> ColorLayer | TileLayer`
 
 {% raw %}add_layer(layer: ColorLayer | TileLayer) -> ColorLayer | TileLayer
 
@@ -92,7 +92,7 @@ Raises:
     TypeError: If argument is not a ColorLayer or TileLayer
 {% endraw %}
 
-### `apply_ranges(source: HeightMap, ranges: list) -> GridData` {% include api_badge.html kind="added" version="0.2.8-dev" %}
+### `apply_ranges(source: HeightMap, ranges: list) -> GridData`
 
 {% raw %}apply_ranges(source: HeightMap, ranges: list) -> GridData
 
@@ -106,7 +106,7 @@ Returns:
     GridData: self, for method chaining
 {% endraw %}
 
-### `apply_threshold(source: HeightMap, range: tuple, walkable: bool = None, transparent: bool = None) -> GridData` {% include api_badge.html kind="added" version="0.2.8-dev" %}
+### `apply_threshold(source: HeightMap, range: tuple, walkable: bool = None, transparent: bool = None) -> GridData`
 
 {% raw %}apply_threshold(source: HeightMap, range: tuple, walkable: bool = None, transparent: bool = None) -> GridData
 
@@ -125,7 +125,7 @@ Raises:
     ValueError: If HeightMap size doesn't match grid size
 {% endraw %}
 
-### `at(x: int, y: int) -> GridPoint` {% include api_badge.html kind="added" version="0.2.8-dev" %}
+### `at(x: int, y: int) -> GridPoint`
 
 {% raw %}at(x: int, y: int) -> GridPoint
 
@@ -145,7 +145,7 @@ Note:
     Also accepts a single positional tuple/list/Vector: at((x, y)) or at(vec), or keyword form: at(pos=(x, y)).
 {% endraw %}
 
-### `compute_fov(pos, radius: int = 0, light_walls: bool = True, algorithm: FOV | int = FOV.BASIC) -> None` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `compute_fov(pos, radius: int = 0, light_walls: bool = True, algorithm: FOV | int = FOV.BASIC) -> None`
 
 {% raw %}compute_fov(pos, radius: int = 0, light_walls: bool = True, algorithm: FOV | int = FOV.BASIC) -> None
 
@@ -161,7 +161,7 @@ Returns:
     None
 {% endraw %}
 
-### `entities_in_radius(pos: tuple | Vector, radius: float) -> list` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.3.2-dev" %}
+### `entities_in_radius(pos: tuple | Vector, radius: float) -> list`
 
 {% raw %}entities_in_radius(pos: tuple | Vector, radius: float) -> list
 
@@ -175,7 +175,7 @@ Returns:
     List of Entity objects within the radius
 {% endraw %}
 
-### `find_path(start, end, diagonal_cost: float = 1.41, collide: str = None, heuristic = None, weight: float = 1.0) -> AStarPath | None` {% include api_badge.html kind="added" version="0.2.8-dev" %}
+### `find_path(start, end, diagonal_cost: float = 1.41, collide: str = None, heuristic = None, weight: float = 1.0) -> AStarPath | None`
 
 {% raw %}find_path(start, end, diagonal_cost: float = 1.41, collide: str = None, heuristic = None, weight: float = 1.0) -> AStarPath | None
 
@@ -193,7 +193,7 @@ Returns:
     AStarPath object if path exists, None otherwise
 {% endraw %}
 
-### `get_dijkstra_map(root=None, diagonal_cost: float = 1.41, collide: str = None, roots=None, radius: int = None, heuristic: Heuristic = Heuristic.OCTILE) -> DijkstraMap` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `get_dijkstra_map(root=None, diagonal_cost: float = 1.41, collide: str = None, roots=None, radius: int = None, heuristic: Heuristic = Heuristic.OCTILE) -> DijkstraMap`
 
 {% raw %}get_dijkstra_map(root=None, diagonal_cost: float = 1.41, collide: str = None, roots=None, radius: int = None, heuristic: Heuristic = Heuristic.OCTILE) -> DijkstraMap
 
@@ -214,7 +214,7 @@ Note:
     The returned map is a snapshot: it does not change when the grid does. Call get_dijkstra_map() again (cheap while nothing changed) to follow edits.
 {% endraw %}
 
-### `is_in_fov(x: int, y: int) -> bool` {% include api_badge.html kind="added" version="0.2.8-dev" %}
+### `is_in_fov(x: int, y: int) -> bool`
 
 {% raw %}is_in_fov(x: int, y: int) -> bool
 
@@ -231,7 +231,7 @@ Note:
     Also accepts a single positional tuple/list/Vector: is_in_fov((x, y)) or is_in_fov(vec), or keyword form: is_in_fov(pos=(x, y)).
 {% endraw %}
 
-### `layer(name: str) -> ColorLayer | TileLayer | None` {% include api_badge.html kind="added" version="0.2.8-dev" %}
+### `layer(name: str) -> ColorLayer | TileLayer | None`
 
 {% raw %}layer(name: str) -> ColorLayer | TileLayer | None
 
@@ -244,7 +244,7 @@ Returns:
     The layer with the specified name, or None if not found
 {% endraw %}
 
-### `observe(origin=None, fov_radius: int = None, light_walls: bool = True, algorithm: FOV | int = FOV.BASIC) -> dict` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `observe(origin=None, fov_radius: int = None, light_walls: bool = True, algorithm: FOV | int = FOV.BASIC) -> dict`
 
 {% raw %}observe(origin=None, fov_radius: int = None, light_walls: bool = True, algorithm: FOV | int = FOV.BASIC) -> dict
 
@@ -293,7 +293,7 @@ Note:
     observe() never advances a frame and never releases the GIL: the snapshot is atomic with respect to other Python threads. It does NOT take the lock for you -- wrap the call in mcrfpy.lock() yourself when you need it to be atomic with respect to the frame.
 {% endraw %}
 
-### `remove_layer(name_or_layer: str | ColorLayer | TileLayer) -> None` {% include api_badge.html kind="added" version="0.2.8-dev" %}
+### `remove_layer(name_or_layer: str | ColorLayer | TileLayer) -> None`
 
 {% raw %}remove_layer(name_or_layer: str | ColorLayer | TileLayer) -> None
 
@@ -309,7 +309,7 @@ Raises:
     TypeError: If argument is not a string, ColorLayer, or TileLayer
 {% endraw %}
 
-### `step(n: int = 1, turn_order: int = None) -> None` {% include api_badge.html kind="added" version="0.2.8-dev" %}
+### `step(n: int = 1, turn_order: int = None) -> None`
 
 {% raw %}step(n: int = 1, turn_order: int = None) -> None
 

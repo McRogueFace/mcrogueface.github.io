@@ -6,7 +6,7 @@ mcrf:
     - BSP
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
@@ -105,7 +105,7 @@ Returns:
     Iterator yielding BSPNode objects
 {% endraw %}
 
-### `split_once(horizontal: bool, position: int) -> BSP` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `split_once(horizontal: bool, position: int) -> BSP`
 
 {% raw %}split_once(horizontal: bool, position: int) -> BSP
 
@@ -122,7 +122,7 @@ Raises:
     ValueError: position is not strictly inside the root's extent (x < position < x + w for a vertical split, y < position < y + h for a horizontal one), so a child would be empty; the tree is left unchanged
 {% endraw %}
 
-### `split_recursive(depth: int, min_size: tuple[int, int], max_ratio: float = 1.5, seed: int | None = None) -> BSP` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `split_recursive(depth: int, min_size: tuple[int, int], max_ratio: float = 1.5, seed: int | None = None) -> BSP`
 
 {% raw %}split_recursive(depth: int, min_size: tuple[int, int], max_ratio: float = 1.5, seed: int | None = None) -> BSP
 

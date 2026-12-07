@@ -6,11 +6,11 @@ mcrf:
     - Color
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# Color {% include api_badge.html kind="changed" version="0.3.4-dev" %}
+# Color
 
 {% raw %}Color(r: int, g: int, b: int, a: int = 255)
 Color(rgba: tuple[int, int, int] | tuple[int, int, int, int])
@@ -55,14 +55,14 @@ Note:
 
 | Property | Description |
 | --- | --- |
-| `a` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}Alpha component, an int in 0-255 (0=transparent, 255=opaque); out of range raises ValueError.{% endraw %} |
-| `b` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}Blue component, an int in 0-255; out of range raises ValueError.{% endraw %} |
-| `g` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}Green component, an int in 0-255; out of range raises ValueError.{% endraw %} |
-| `r` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}Red component, an int in 0-255; out of range raises ValueError.{% endraw %} |
+| `a` | {% raw %}Alpha component, an int in 0-255 (0=transparent, 255=opaque); out of range raises ValueError.{% endraw %} |
+| `b` | {% raw %}Blue component, an int in 0-255; out of range raises ValueError.{% endraw %} |
+| `g` | {% raw %}Green component, an int in 0-255; out of range raises ValueError.{% endraw %} |
+| `r` | {% raw %}Red component, an int in 0-255; out of range raises ValueError.{% endraw %} |
 
 ## Methods
 
-### `from_hex(hex_string: str) -> Color` {% include api_badge.html kind="changed" version="0.3.4-dev" %}
+### `from_hex(hex_string: str) -> Color`
 
 *classmethod*
 
@@ -100,7 +100,7 @@ Note:
     All components (r, g, b, a) are interpolated independently
 {% endraw %}
 
-### `names() -> list[str]` {% include api_badge.html kind="added" version="0.3.4-dev" %}
+### `names() -> list[str]`
 
 *classmethod*
 

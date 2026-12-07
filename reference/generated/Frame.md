@@ -6,7 +6,7 @@ mcrf:
     - Frame
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
@@ -65,12 +65,12 @@ Attributes:
 | Property | Description |
 | --- | --- |
 | `align` | {% raw %}Alignment relative to parent bounds (Alignment enum or None). When set, position is automatically calculated when parent is assigned or resized. Set to None to disable alignment and use manual positioning.{% endraw %} |
-| `bounds` | {% raw %}Axis-aligned bounding box (tuple, read-only) as a (pos, size) pair of Vectors: (Vector(x, y), Vector(width, height)).{% endraw %} |
+| `bounds` {% include api_badge.html kind="changed" version="0.5.0-dev" %} | {% raw %}Axis-aligned bounding box (tuple, read-only) as a (pos, size) pair of Vectors: (Vector(x, y), Vector(width, height)). It is the box the object covers, in its parent's coordinates, and its corner is not always pos: a Frame, Sprite, Grid or Viewport3D starts at pos; a Circle or Arc is centred on pos (the outline or thickness included); a Line's box surrounds its endpoints widened by thickness, around pos (its midpoint); a Caption's box is its glyphs, which start past pos by their bearing. A click inside the box, on the shape, hits it.{% endraw %} |
 | `cache_subtree` | {% raw %}Cache the frame and all children to a render texture for performance (bool). Useful for complex static subtrees.{% endraw %} |
-| `children` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}UICollection of child drawable objects rendered on top of this frame (UICollection, read-only).{% endraw %} |
+| `children` | {% raw %}UICollection of child drawable objects rendered on top of this frame (UICollection, read-only).{% endraw %} |
 | `clip_children` | {% raw %}Whether to clip child elements to the frame's bounds (bool). Enables render-texture mode when True.{% endraw %} |
 | `fill_color` | {% raw %}Fill color of the rectangle (Color). Returns a copy; modifying components requires reassignment. For animation, use 'fill_color.r', 'fill_color.g', etc.{% endraw %} |
-| `global_bounds` | {% raw %}Axis-aligned bounding box in screen coordinates (tuple, read-only) as a (pos, size) pair of Vectors: (Vector(x, y), Vector(width, height)).{% endraw %} |
+| `global_bounds` {% include api_badge.html kind="changed" version="0.5.0-dev" %} | {% raw %}Axis-aligned bounding box in screen coordinates (tuple, read-only) as a (pos, size) pair of Vectors: (Vector(x, y), Vector(width, height)). It is bounds moved by the parent chain's offset, so with no parent it equals bounds.{% endraw %} |
 | `global_position` | {% raw %}Global screen position (read-only). Calculates absolute position by walking up the parent chain.{% endraw %} |
 | `grid_pos` | {% raw %}Position in grid tile coordinates (Vector). Only meaningful when this element's parent is a Grid.{% endraw %} |
 | `grid_size` | {% raw %}Size in grid tile coordinates (Vector). Only meaningful when this element's parent is a Grid.{% endraw %} |
@@ -89,10 +89,10 @@ Attributes:
 | `outline_color` | {% raw %}Outline color of the rectangle (Color). Returns a copy; modifying components requires reassignment. For animation, use 'outline_color.r', 'outline_color.g', etc.{% endraw %} |
 | `parent` | {% raw %}Parent drawable. Get: Returns the parent Frame/Grid if nested, or None if at scene level. Set: Assign a Frame/Grid to reparent, or None to remove from parent.{% endraw %} |
 | `pos` | {% raw %}Position as a Vector (Vector).{% endraw %} |
-| `rotate_with_camera` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}Whether to rotate visually with parent Grid's camera_rotation (bool). False (default): stay screen-aligned. True: tilt with camera. Only affects children of a Grid; ignored for other parents.{% endraw %} |
+| `rotate_with_camera` | {% raw %}Whether to rotate visually with parent Grid's camera_rotation (bool). False (default): stay screen-aligned. True: tilt with camera. Only affects children of a Grid; ignored for other parents.{% endraw %} |
 | `rotation` | {% raw %}Rotation angle in degrees (clockwise around origin). Animatable property.{% endraw %} |
 | `shader` | {% raw %}Shader for GPU visual effects (Shader or None). When set, the drawable is rendered through the shader program. Set to None to disable shader effects.{% endraw %} |
-| `size` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Size of the rectangle as a Vector (w, h).{% endraw %} |
+| `size` | {% raw %}Size of the rectangle as a Vector (w, h).{% endraw %} |
 | `uniforms` | {% raw %}Collection of shader uniforms (read-only access to collection). Set uniforms via dict-like syntax: drawable.uniforms['name'] = value. Supports float, vec2/3/4 tuples, PropertyBinding, and CallableBinding.{% endraw %} |
 | `vert_margin` | {% raw %}Vertical margin override (float, 0 = use general margin). Invalid for horizontally-centered alignments (CENTER_LEFT, CENTER_RIGHT, CENTER).{% endraw %} |
 | `visible` | {% raw %}Whether the object is visible (bool). Invisible objects are not rendered or clickable.{% endraw %} |
@@ -103,7 +103,7 @@ Attributes:
 
 ## Methods
 
-### `animate(property: str, target: Any, duration: float, easing=None, delta=False, loop=False, callback=None, conflict_mode='replace') -> Animation` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `animate(property: str, target: Any, duration: float, easing=None, delta=False, loop=False, callback=None, conflict_mode='replace') -> Animation`
 
 {% raw %}animate(property: str, target: Any, duration: float, easing=None, delta=False, loop=False, callback=None, conflict_mode='replace') -> Animation
 

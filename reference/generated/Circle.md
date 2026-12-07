@@ -6,7 +6,7 @@ mcrf:
     - Circle
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
@@ -55,10 +55,10 @@ Attributes:
 | Property | Description |
 | --- | --- |
 | `align` | {% raw %}Alignment relative to parent bounds (Alignment enum or None). When set, position is automatically calculated when parent is assigned or resized. Set to None to disable alignment and use manual positioning.{% endraw %} |
-| `bounds` | {% raw %}Axis-aligned bounding box (tuple, read-only) as a (pos, size) pair of Vectors: (Vector(x, y), Vector(width, height)).{% endraw %} |
+| `bounds` {% include api_badge.html kind="changed" version="0.5.0-dev" %} | {% raw %}Axis-aligned bounding box (tuple, read-only) as a (pos, size) pair of Vectors: (Vector(x, y), Vector(width, height)). It is the box the object covers, in its parent's coordinates, and its corner is not always pos: a Frame, Sprite, Grid or Viewport3D starts at pos; a Circle or Arc is centred on pos (the outline or thickness included); a Line's box surrounds its endpoints widened by thickness, around pos (its midpoint); a Caption's box is its glyphs, which start past pos by their bearing. A click inside the box, on the shape, hits it.{% endraw %} |
 | `center` | {% raw %}Center position of the circle (Vector).{% endraw %} |
 | `fill_color` | {% raw %}Fill color of the circle (Color).{% endraw %} |
-| `global_bounds` | {% raw %}Axis-aligned bounding box in screen coordinates (tuple, read-only) as a (pos, size) pair of Vectors: (Vector(x, y), Vector(width, height)).{% endraw %} |
+| `global_bounds` {% include api_badge.html kind="changed" version="0.5.0-dev" %} | {% raw %}Axis-aligned bounding box in screen coordinates (tuple, read-only) as a (pos, size) pair of Vectors: (Vector(x, y), Vector(width, height)). It is bounds moved by the parent chain's offset, so with no parent it equals bounds.{% endraw %} |
 | `global_position` | {% raw %}Global screen position (read-only). Calculates absolute position by walking up the parent chain.{% endraw %} |
 | `grid_pos` | {% raw %}Position in grid tile coordinates (Vector). Only meaningful when parent is a Grid.{% endraw %} |
 | `grid_size` | {% raw %}Size in grid tile coordinates (Vector). Only meaningful when parent is a Grid.{% endraw %} |
@@ -77,17 +77,17 @@ Attributes:
 | `parent` | {% raw %}Parent drawable. Get: Returns the parent Frame/Grid if nested, or None if at scene level. Set: Assign a Frame/Grid to reparent, or None to remove from parent.{% endraw %} |
 | `pos` | {% raw %}Position as a Vector (same as center) (Vector).{% endraw %} |
 | `radius` | {% raw %}Circle radius in pixels (float).{% endraw %} |
-| `rotate_with_camera` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}Whether to rotate visually with parent Grid's camera_rotation (bool). False (default): stay screen-aligned. True: tilt with camera. Only affects children of a Grid; ignored for other parents.{% endraw %} |
+| `rotate_with_camera` | {% raw %}Whether to rotate visually with parent Grid's camera_rotation (bool). False (default): stay screen-aligned. True: tilt with camera. Only affects children of a Grid; ignored for other parents.{% endraw %} |
 | `rotation` | {% raw %}Rotation angle in degrees (clockwise around origin). Animatable property.{% endraw %} |
 | `vert_margin` | {% raw %}Vertical margin override (float, 0 = use general margin). Invalid for horizontally-centered alignments (CENTER_LEFT, CENTER_RIGHT, CENTER).{% endraw %} |
 | `visible` | {% raw %}Whether the object is visible (bool). Invisible objects are not rendered or clickable.{% endraw %} |
-| `x` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}X coordinate of the center (float).{% endraw %} |
-| `y` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Y coordinate of the center (float).{% endraw %} |
+| `x` | {% raw %}X coordinate of the center (float).{% endraw %} |
+| `y` | {% raw %}Y coordinate of the center (float).{% endraw %} |
 | `z_index` | {% raw %}Z-order for rendering (int). Lower values are rendered first.{% endraw %} |
 
 ## Methods
 
-### `animate(property: str, target: Any, duration: float, easing=None, delta=False, loop=False, callback=None, conflict_mode='replace') -> Animation` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `animate(property: str, target: Any, duration: float, easing=None, delta=False, loop=False, callback=None, conflict_mode='replace') -> Animation`
 
 {% raw %}animate(property: str, target: Any, duration: float, easing=None, delta=False, loop=False, callback=None, conflict_mode='replace') -> Animation
 

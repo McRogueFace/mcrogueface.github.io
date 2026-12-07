@@ -6,11 +6,11 @@ mcrf:
     - Shader
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# Shader
+# Shader {% include api_badge.html kind="changed" version="0.5.0-dev" %}
 
 {% raw %}Shader(fragment_source: str, dynamic: bool = False)
 
@@ -28,7 +28,14 @@ Engine-provided uniforms (automatically available):
     - float time: Seconds since engine start
     - float delta_time: Seconds since last frame
     - vec2 resolution: Texture size in pixels
-    - vec2 mouse: Mouse position in window coordinates
+    - vec2 mouse: pointer position in game coordinates (origin top-left, y down; = mcrfpy.Mouse.pos)
+
+Alpha contract (#563): `texture` holds PREMULTIPLIED colour (rgb already
+multiplied by alpha), gl_Color is (o, o, o, o) for the drawable's opacity o,
+and the shader returns premultiplied colour, which is composited once.
+Multiply by gl_Color to apply opacity; a shader that ignores it draws at
+full opacity. To fade, scale all four channels (c *= k), not c.a alone:
+lowering only alpha makes the colour additive.
 
 Example:
     shader = mcrfpy.Shader('''
@@ -38,7 +45,7 @@ Example:
             vec2 uv = gl_TexCoord[0].xy;
             vec4 color = texture2D(texture, uv);
             color.rgb *= 0.5 + 0.5 * sin(time);
-            gl_FragColor = color;
+            gl_FragColor = color * gl_Color;
         }
     ''', dynamic=True)
     frame.shader = shader

@@ -6,11 +6,11 @@ mcrf:
     - VisibilityMask
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# VisibilityMask {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+# VisibilityMask
 
 {% raw %}An immutable, storable record of which cells were visible, from where, at which frame.
 
@@ -55,10 +55,10 @@ Example:
 
 | Property | Description |
 | --- | --- |
-| `algorithm` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}FOV algorithm used to compute this mask, matching one of the mcrfpy.FOV.* values, or None on an unbounded mask (origin=None), where no algorithm ran (int \| None, read-only).{% endraw %} |
-| `cells` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}The materialised set of visible cells, as (x, y) pairs (frozenset, read-only).{% endraw %} |
-| `fov_radius` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Maximum view distance used to compute this mask, or None if the mask is unbounded or has an unlimited radius (int \| None, read-only).{% endraw %} |
-| `grid_size` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Dimensions of the grid this mask was taken from, as (w, h) (tuple, read-only).{% endraw %} |
-| `light_walls` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}Whether walls were lit when visible in the FOV computation that produced this mask, or None on an unbounded mask (origin=None), where no FOV computation ran and the setting had no effect (bool \| None, read-only).{% endraw %} |
-| `origin` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}The observing cell as (x, y), or None for an unbounded mask (tuple \| None, read-only).{% endraw %} |
-| `tick` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Engine current_frame at the moment this mask was taken (int, read-only).{% endraw %} |
+| `algorithm` | {% raw %}FOV algorithm used to compute this mask, matching one of the mcrfpy.FOV.* values, or None on an unbounded mask (origin=None), where no algorithm ran (int \| None, read-only).{% endraw %} |
+| `cells` | {% raw %}The materialised set of visible cells, as (x, y) pairs (frozenset, read-only).{% endraw %} |
+| `fov_radius` | {% raw %}Maximum view distance used to compute this mask, or None if the mask is unbounded or has an unlimited radius (int \| None, read-only).{% endraw %} |
+| `grid_size` | {% raw %}Dimensions of the grid this mask was taken from, as (w, h) (tuple, read-only).{% endraw %} |
+| `light_walls` | {% raw %}Whether walls were lit when visible in the FOV computation that produced this mask, or None on an unbounded mask (origin=None), where no FOV computation ran and the setting had no effect (bool \| None, read-only).{% endraw %} |
+| `origin` | {% raw %}The observing cell as (x, y), or None for an unbounded mask (tuple \| None, read-only).{% endraw %} |
+| `tick` | {% raw %}Engine current_frame at the moment this mask was taken (int, read-only).{% endraw %} |

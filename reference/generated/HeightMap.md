@@ -6,7 +6,7 @@ mcrf:
     - HeightMap
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
@@ -192,7 +192,7 @@ Raises:
     ValueError: min > max
 {% endraw %}
 
-### `dig_bezier(points: tuple, start_radius: float, end_radius: float, start_height: float, end_height: float) -> HeightMap` {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `dig_bezier(points: tuple, start_radius: float, end_radius: float, start_height: float, end_height: float) -> HeightMap`
 
 {% raw %}dig_bezier(points: tuple, start_radius: float, end_radius: float, start_height: float, end_height: float) -> HeightMap
 
@@ -212,7 +212,7 @@ Note:
     Only lowers cells: a cell already at or below the floor is unchanged, never raised. Where the channel overlaps itself the lower floor wins.
 {% endraw %}
 
-### `dig_hill(center, radius: float, target_height: float) -> HeightMap` {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `dig_hill(center, radius: float, target_height: float) -> HeightMap`
 
 {% raw %}dig_hill(center, radius: float, target_height: float) -> HeightMap
 
@@ -504,7 +504,7 @@ Returns:
     HeightMap: self, for method chaining
 {% endraw %}
 
-### `sparse_kernel(weights: dict[tuple[int, int], float], *, normalize: bool = True) -> HeightMap` {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `sparse_kernel(weights: dict[tuple[int, int], float], *, normalize: bool = True) -> HeightMap`
 
 {% raw %}sparse_kernel(weights: dict[tuple[int, int], float], *, normalize: bool = True) -> HeightMap
 
@@ -524,7 +524,7 @@ Raises:
     OverflowError: A result value is not finite
 {% endraw %}
 
-### `sparse_kernel_from(source: HeightMap, weights: dict[tuple[int, int], float], *, normalize: bool = True) -> None` {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `sparse_kernel_from(source: HeightMap, weights: dict[tuple[int, int], float], *, normalize: bool = True) -> None`
 
 {% raw %}sparse_kernel_from(source: HeightMap, weights: dict[tuple[int, int], float], *, normalize: bool = True) -> None
 

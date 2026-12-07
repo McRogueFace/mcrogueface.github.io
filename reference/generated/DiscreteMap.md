@@ -6,7 +6,7 @@ mcrf:
     - DiscreteMap
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
@@ -229,7 +229,7 @@ Returns:
     DiscreteMap: new map with mapped values
 {% endraw %}
 
-### `get(x, y) or (pos) -> int | Enum` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `get(x, y) or (pos) -> int | Enum`
 
 {% raw %}get(x, y) or (pos) -> int | Enum
 

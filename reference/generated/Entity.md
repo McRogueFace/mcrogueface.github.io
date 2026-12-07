@@ -6,11 +6,11 @@ mcrf:
     - Entity
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# Entity {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+# Entity
 
 {% raw %}Entity(grid_pos=None, texture=None, sprite_index=0, **kwargs)
 
@@ -56,11 +56,11 @@ Attributes:
 | `cell_x` | {% raw %}Integer X cell coordinate (int). Alias for grid_x.{% endraw %} |
 | `cell_y` | {% raw %}Integer Y cell coordinate (int). Alias for grid_y.{% endraw %} |
 | `default_behavior` | {% raw %}Default behavior type (int, maps to Behavior enum). Entity reverts to this after DONE trigger. Default: 0 (IDLE).{% endraw %} |
-| `draw_pos` {% include api_badge.html kind="changed" version="0.3.2-dev" %} | {% raw %}Fractional tile position for rendering (Vector). Where the sprite is drawn, nothing more: it does not change the logical cell (grid_pos) or what spatial queries find. Animate it for smooth movement between cells; setting grid_pos snaps it to the cell.{% endraw %} |
+| `draw_pos` | {% raw %}Fractional tile position for rendering (Vector). Where the sprite is drawn, nothing more: it does not change the logical cell (grid_pos) or what spatial queries find. Animate it for smooth movement between cells; setting grid_pos snaps it to the cell.{% endraw %} |
 | `grid` | {% raw %}Grid this entity belongs to (Grid or None). Assign a Grid to attach the entity, or None to remove it from its current grid.{% endraw %} |
-| `grid_pos` {% include api_badge.html kind="changed" version="0.3.6-dev" %} | {% raw %}Integer logical cell position (Vector). Canonical cell-position property matching the 'grid_pos' constructor argument. Determines which cell this entity occupies for collision, pathfinding, GridPoint.entities and entities_in_radius. Setting it teleports: draw_pos snaps to the new cell (as grid.step() does); for smooth movement animate draw_pos. Accepts a Vector or a 2-sequence of numbers; fractional values are floored (2.7 -> 2, -0.5 -> -1); nan/inf raises ValueError, a value outside int range OverflowError.{% endraw %} |
-| `grid_x` {% include api_badge.html kind="changed" version="0.3.6-dev" %} | {% raw %}Integer X cell coordinate (int). Canonical; matches grid_pos. Setting it teleports (draw_pos snaps to the cell). Accepts an int or a float, which is floored (5.7 -> 5); nan/inf raises ValueError, a value outside int range OverflowError.{% endraw %} |
-| `grid_y` {% include api_badge.html kind="changed" version="0.3.6-dev" %} | {% raw %}Integer Y cell coordinate (int). Canonical; matches grid_pos. Setting it teleports (draw_pos snaps to the cell). Accepts an int or a float, which is floored (5.7 -> 5); nan/inf raises ValueError, a value outside int range OverflowError.{% endraw %} |
+| `grid_pos` | {% raw %}Integer logical cell position (Vector). Canonical cell-position property matching the 'grid_pos' constructor argument. Determines which cell this entity occupies for collision, pathfinding, GridPoint.entities and entities_in_radius. Setting it teleports: draw_pos snaps to the new cell (as grid.step() does); for smooth movement animate draw_pos. Accepts a Vector or a 2-sequence of numbers; fractional values are floored (2.7 -> 2, -0.5 -> -1); nan/inf raises ValueError, a value outside int range OverflowError.{% endraw %} |
+| `grid_x` | {% raw %}Integer X cell coordinate (int). Canonical; matches grid_pos. Setting it teleports (draw_pos snaps to the cell). Accepts an int or a float, which is floored (5.7 -> 5); nan/inf raises ValueError, a value outside int range OverflowError.{% endraw %} |
+| `grid_y` | {% raw %}Integer Y cell coordinate (int). Canonical; matches grid_pos. Setting it teleports (draw_pos snaps to the cell). Accepts an int or a float, which is floored (5.7 -> 5); nan/inf raises ValueError, a value outside int range OverflowError.{% endraw %} |
 | `labels` | {% raw %}String labels for collision and targeting (frozenset). Assign any iterable of strings to replace all labels.{% endraw %} |
 | `move_speed` | {% raw %}Animation duration for behavior movement in seconds (float). 0 = instant. Default: 0.15.{% endraw %} |
 | `name` | {% raw %}Entity name for lookup (str).{% endraw %} |
@@ -71,12 +71,12 @@ Attributes:
 | `sight_radius` | {% raw %}FOV radius for TARGET trigger (int). Default: 10.{% endraw %} |
 | `sprite_grid` | {% raw %}Per-tile sprite indices for composite multi-tile entities (list of lists or None). Row-major, dimensions must match tile_width x tile_height. Use -1 for empty tiles.{% endraw %} |
 | `sprite_index` | {% raw %}Sprite index into the entity's texture atlas (int).{% endraw %} |
-| `sprite_offset` {% include api_badge.html kind="changed" version="0.3.2-dev" %} | {% raw %}Offset for oversized sprites (Vector), in texture pixels: stretched with the sprite when the cell size differs from the grid texture's sprite size, then zoomed.{% endraw %} |
+| `sprite_offset` | {% raw %}Offset for oversized sprites (Vector), in texture pixels: stretched with the sprite when the cell size differs from the grid texture's sprite size, then zoomed.{% endraw %} |
 | `sprite_offset_x` | {% raw %}X component of sprite pixel offset (float).{% endraw %} |
 | `sprite_offset_y` | {% raw %}Y component of sprite pixel offset (float).{% endraw %} |
 | `step` | {% raw %}Step callback for grid.step() turn management (Callable or None). Called with (trigger, data) when behavior triggers fire.{% endraw %} |
 | `target_label` | {% raw %}Label to search for with TARGET trigger (str or None). Default: None.{% endraw %} |
-| `texture` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}The entity's own sprite atlas (Texture \| None). None: it has none of its own and draws with its grid's texture, looked up each time it's drawn. Assign None to inherit again. Setting preserves sprite_index (not re-validated against the new atlas).{% endraw %} |
+| `texture` | {% raw %}The entity's own sprite atlas (Texture \| None). None: it has none of its own and draws with its grid's texture, looked up each time it's drawn. Assign None to inherit again. Setting preserves sprite_index (not re-validated against the new atlas).{% endraw %} |
 | `tile_height` | {% raw %}Entity height in tiles (int). Must be >= 1. Default 1.{% endraw %} |
 | `tile_size` | {% raw %}Entity size in tiles as (width, height) (Vector). Default (1, 1).{% endraw %} |
 | `tile_width` | {% raw %}Entity width in tiles (int). Must be >= 1. Default 1.{% endraw %} |
@@ -101,7 +101,7 @@ Returns:
     None
 {% endraw %}
 
-### `animate(property: str, target: Any, duration: float, easing=None, delta=False, loop=False, callback=None, conflict_mode='replace') -> Animation` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `animate(property: str, target: Any, duration: float, easing=None, delta=False, loop=False, callback=None, conflict_mode='replace') -> Animation`
 
 {% raw %}animate(property: str, target: Any, duration: float, easing=None, delta=False, loop=False, callback=None, conflict_mode='replace') -> Animation
 

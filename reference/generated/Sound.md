@@ -6,7 +6,7 @@ mcrf:
     - Sound
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
@@ -51,7 +51,7 @@ Pause the sound. Use play() to resume from the paused position.
 
 {% endraw %}
 
-### `play() -> None` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `play() -> None`
 
 {% raw %}play() -> None
 
@@ -62,7 +62,7 @@ Note:
     The engine keeps a playing sound alive, so Sound(...).play() plays to the end without holding a reference. Does nothing when audio is off (--audio-off, or --headless without --audio-on).
 {% endraw %}
 
-### `play_varied(pitch_range: float = 0.1, volume_range: float = 3.0) -> tuple[float, float]` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `play_varied(pitch_range: float = 0.1, volume_range: float = 3.0) -> tuple[float, float]`
 
 {% raw %}play_varied(pitch_range: float = 0.1, volume_range: float = 3.0) -> tuple[float, float]
 
@@ -79,7 +79,7 @@ Note:
     The randomness comes from the engine's AUDIO random stream. Set mcrfpy.set_random_seed() to make the variation reproducible; read mcrfpy.get_random_seed() to learn the seed a run used. The AUDIO stream is independent of the entity-behaviour stream, so playing sounds never changes how entities move.
 {% endraw %}
 
-### `stop() -> None` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `stop() -> None`
 
 {% raw %}stop() -> None
 

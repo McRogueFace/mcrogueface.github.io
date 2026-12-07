@@ -6,7 +6,7 @@ mcrf:
     - Window
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
@@ -18,12 +18,15 @@ mcrf:
 
 | Property | Description |
 | --- | --- |
-| `console_key` {% include api_badge.html kind="added" version="0.3.4-dev" %} {% include api_badge.html kind="changed" version="0.3.4-dev" %} | {% raw %}Key that toggles the developer console (Key, or None for no hotkey). Default Key.GRAVE. Takes effect immediately; while it is a dev hotkey neither its key events nor the text it types reach on_key/on_text. Windowed desktop builds only: headless and web builds have no console, and the key always reaches the game there. mcrfpy.set_dev_console(False) disables the console and releases the key.{% endraw %} |
-| `explorer_key` {% include api_badge.html kind="added" version="0.3.4-dev" %} {% include api_badge.html kind="changed" version="0.3.4-dev" %} | {% raw %}Key that toggles the scene explorer (Key, or None for no hotkey). Default Key.F4. Same rules as console_key; the tools cannot share a key.{% endraw %} |
+| `console_key` | {% raw %}Key that toggles the developer console (Key, or None for no hotkey). Default Key.GRAVE. Takes effect immediately; while it is a dev hotkey neither its key events nor the text it types reach on_key/on_text. Windowed desktop builds only: headless and web builds have no console, and the key always reaches the game there. mcrfpy.set_dev_console(False) disables the console and releases the key.{% endraw %} |
+| `explorer_key` | {% raw %}Key that toggles the scene explorer (Key, or None for no hotkey). Default Key.F4. Same rules as console_key; the tools cannot share a key.{% endraw %} |
+| `focused` | {% raw %}Whether the window has keyboard focus (bool, read-only), as the focus events last reported it. Windowed, it starts from the window system's answer when the window is created (it can start False, then on_focus fires once the window is given focus); headless starts True, and automation.loseFocus()/gainFocus() change it.{% endraw %} |
 | `framerate_limit` | {% raw %}Frame rate limit in FPS (int, 0 for unlimited). Caps maximum frame rate.{% endraw %} |
 | `fullscreen` | {% raw %}Window fullscreen state (bool). Setting this recreates the window.{% endraw %} |
 | `game_resolution` | {% raw %}Fixed game resolution as (width, height) tuple. Enables resolution-independent rendering with scaling.{% endraw %} |
-| `profiler_key` {% include api_badge.html kind="added" version="0.3.4-dev" %} | {% raw %}Key that toggles the profiler overlay (Key, or None for no hotkey). Default Key.F3. Same rules as console_key; the tools cannot share a key. Works wherever there is a window, desktop and web; headless has no overlay, so the key always reaches the game there.{% endraw %} |
+| `on_focus` | {% raw %}Called with no arguments when the window gains keyboard focus (Callable \| None). Default None. Fires once per change: a focus event while already focused calls nothing. An exception from it follows the callback error rules (config.exit_on_exception). Headless, automation.gainFocus() delivers the event.{% endraw %} |
+| `on_unfocus` | {% raw %}Called with no arguments when the window loses keyboard focus (Callable \| None), for example to pause the game. Default None. Fires once per change, after hover state is cleared and held keys are forgotten. Headless, automation.loseFocus() delivers the event.{% endraw %} |
+| `profiler_key` | {% raw %}Key that toggles the profiler overlay (Key, or None for no hotkey). Default Key.F3. Same rules as console_key; the tools cannot share a key. Works wherever there is a window, desktop and web; headless has no overlay, so the key always reaches the game there.{% endraw %} |
 | `resolution` | {% raw %}Window resolution as (width, height) tuple. Setting this recreates the window.{% endraw %} |
 | `scaling_mode` | {% raw %}Viewport scaling mode (str): 'center' (no scaling), 'stretch' (fill window), or 'fit' (maintain aspect ratio).{% endraw %} |
 | `title` | {% raw %}Window title string (str). Displayed in the window title bar.{% endraw %} |
@@ -62,7 +65,7 @@ Note:
     This is a class method. Call as Window.get(). There is only one window instance per application.
 {% endraw %}
 
-### `screenshot(filename: str = None) -> bytes | None` {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `screenshot(filename: str = None) -> bytes | None`
 
 {% raw %}screenshot(filename: str = None) -> bytes | None
 

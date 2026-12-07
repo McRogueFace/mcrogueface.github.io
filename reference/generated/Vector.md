@@ -6,11 +6,11 @@ mcrf:
     - Vector
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# Vector {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+# Vector
 
 {% raw %}Vector(), Vector(x: float, y: float), or Vector((x, y))
 

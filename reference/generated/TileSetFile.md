@@ -6,7 +6,7 @@ mcrf:
     - TileSetFile
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 

@@ -6,11 +6,11 @@ mcrf:
     - DijkstraMap
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# DijkstraMap {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+# DijkstraMap
 
 {% raw %}A Dijkstra distance map from a fixed root position.
 
@@ -52,22 +52,22 @@ Example:
 
 | Property | Description |
 | --- | --- |
-| `complete` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}True if the field holds the roots' whole reachable region (bool, read-only): every distance is then exact and every other cell is unreachable. Always True when the window is the whole grid.{% endraw %} |
-| `heuristic` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}The estimate used beyond the exact field (Heuristic \| None, read-only). None: such queries raise IndexError.{% endraw %} |
-| `radius` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}Radius of the field's window around the roots (int, read-only). Distances up to radius are exact (radius * diagonal_cost, if that is below 1).{% endraw %} |
+| `complete` | {% raw %}True if the field holds the roots' whole reachable region (bool, read-only): every distance is then exact and every other cell is unreachable. Always True when the window is the whole grid.{% endraw %} |
+| `heuristic` | {% raw %}The estimate used beyond the exact field (Heuristic \| None, read-only). None: such queries raise IndexError.{% endraw %} |
+| `radius` | {% raw %}Radius of the field's window around the roots (int, read-only). Distances up to radius are exact (radius * diagonal_cost, if that is below 1).{% endraw %} |
 | `root` | {% raw %}Root position that distances are measured from (Vector, read-only).{% endraw %} |
-| `window` {% include api_badge.html kind="added" version="0.2.8-dev" %} | {% raw %}The grid rectangle the field covers, as (x, y, w, h) (tuple, read-only): the roots' bounding box grown by radius, clipped to the grid.{% endraw %} |
+| `window` | {% raw %}The grid rectangle the field covers, as (x, y, w, h) (tuple, read-only): the roots' bounding box grown by radius, clipped to the grid.{% endraw %} |
 
 ## Methods
 
-### `descent_step(pos: Vector | tuple) -> Vector | None` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `descent_step(pos: Vector | tuple) -> Vector | None`
 
 {% raw %}descent_step(pos: Vector | tuple) -> Vector | None
 
 Get the adjacent cell with the lowest distance (steepest descent). Unlike step_from, this always returns the best neighbor in a single hop without following a precomputed path.
 
 Args:
-    pos: Current position as Vector, Entity, or (x, y) tuple
+    pos: Current position as Vector, Entity, Entity3D (in this map's viewport), or (x, y) tuple
 
 Returns:
     Next position as Vector, or None if pos is a local minimum
@@ -76,14 +76,14 @@ Raises:
     IndexError: pos is beyond the exact field and the map was built with heuristic=None
 {% endraw %}
 
-### `distance(pos: Vector | tuple) -> float | None` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `distance(pos: Vector | tuple) -> float | None`
 
 {% raw %}distance(pos: Vector | tuple) -> float | None
 
 Get distance from position to the nearest root. Any position is answered, on or off the grid: exact within the map's field, otherwise the map's heuristic estimate (a lower bound). is_exact(pos) tells which.
 
 Args:
-    pos: Position as Vector, Entity, or (x, y) tuple
+    pos: Position as Vector, Entity, Entity3D (in this map's viewport), or (x, y) tuple
 
 Returns:
     Float distance or estimate, or None if the position is certainly unreachable
@@ -103,27 +103,27 @@ Returns:
     New DijkstraMap with inverted distances
 {% endraw %}
 
-### `is_exact(pos: Vector | tuple) -> bool` {% include api_badge.html kind="added" version="0.2.8-dev" %}
+### `is_exact(pos: Vector | tuple) -> bool`
 
 {% raw %}is_exact(pos: Vector | tuple) -> bool
 
 Whether distance(pos) is certain: an exact distance, or certainly unreachable. False where it is the heuristic's estimate.
 
 Args:
-    pos: Position as Vector, Entity, or (x, y) tuple (any position, on or off the grid)
+    pos: Position as Vector, Entity, Entity3D (in this map's viewport), or (x, y) tuple (any position, on or off the grid)
 
 Returns:
     True if the answer for pos is exact
 {% endraw %}
 
-### `path_from(pos: Vector | tuple) -> AStarPath` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `path_from(pos: Vector | tuple) -> AStarPath`
 
 {% raw %}path_from(pos: Vector | tuple) -> AStarPath
 
 Get full path from position to root, along the exact field.
 
 Args:
-    pos: Starting position as Vector, Entity, or (x, y) tuple
+    pos: Starting position as Vector, Entity, Entity3D (in this map's viewport), or (x, y) tuple
 
 Returns:
     AStarPath from pos toward root (empty at a root or if unreachable), or None if pos is beyond the exact field
@@ -132,14 +132,14 @@ Raises:
     IndexError: pos is beyond the exact field and the map was built with heuristic=None
 {% endraw %}
 
-### `step_from(pos: Vector | tuple) -> Vector | None` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `step_from(pos: Vector | tuple) -> Vector | None`
 
 {% raw %}step_from(pos: Vector | tuple) -> Vector | None
 
 Get single step from position toward root. Beyond the exact field this is a greedy step to the walkable neighbour with the lowest estimate (it needs the grid to still exist).
 
 Args:
-    pos: Current position as Vector, Entity, or (x, y) tuple
+    pos: Current position as Vector, Entity, Entity3D (in this map's viewport), or (x, y) tuple
 
 Returns:
     Next position as Vector, or None if at root, unreachable, or no neighbour is closer
@@ -148,7 +148,7 @@ Raises:
     IndexError: pos is beyond the exact field and the map was built with heuristic=None
 {% endraw %}
 
-### `to_heightmap(size=None, unreachable=-1.0) -> HeightMap` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `to_heightmap(size=None, unreachable=-1.0) -> HeightMap`
 
 {% raw %}to_heightmap(size=None, unreachable=-1.0) -> HeightMap
 

@@ -6,11 +6,11 @@ mcrf:
     - TextBaseline
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# TextBaseline {% include api_badge.html kind="added" version="0.3.3-dev" %}
+# TextBaseline
 
 {% raw %}Vertical anchor of a Caption's text: which line of the first text line sits at pos.y.
 
@@ -28,14 +28,14 @@ Values:
 
 | Property | Description |
 | --- | --- |
-| `denominator` {% include api_badge.html kind="added" version="0.3.3-dev" %} | {% raw %}the denominator of a rational number in lowest terms{% endraw %} |
-| `imag` {% include api_badge.html kind="added" version="0.3.3-dev" %} | {% raw %}the imaginary part of a complex number{% endraw %} |
-| `numerator` {% include api_badge.html kind="added" version="0.3.3-dev" %} | {% raw %}the numerator of a rational number in lowest terms{% endraw %} |
-| `real` {% include api_badge.html kind="added" version="0.3.3-dev" %} | {% raw %}the real part of a complex number{% endraw %} |
+| `denominator` | {% raw %}the denominator of a rational number in lowest terms{% endraw %} |
+| `imag` | {% raw %}the imaginary part of a complex number{% endraw %} |
+| `numerator` | {% raw %}the numerator of a rational number in lowest terms{% endraw %} |
+| `real` | {% raw %}the real part of a complex number{% endraw %} |
 
 ## Methods
 
-### `as_integer_ratio($self, /)` {% include api_badge.html kind="added" version="0.3.3-dev" %}
+### `as_integer_ratio($self, /)`
 
 {% raw %}Return a pair of integers, whose ratio is equal to the original int.
 
@@ -48,7 +48,7 @@ The ratio is in lowest terms and has a positive denominator.
 >>> (0).as_integer_ratio()
 (0, 1){% endraw %}
 
-### `bit_count($self, /)` {% include api_badge.html kind="added" version="0.3.3-dev" %}
+### `bit_count($self, /)`
 
 {% raw %}Number of ones in the binary representation of the absolute value of self.
 
@@ -59,7 +59,7 @@ Also known as the population count.
 >>> (13).bit_count()
 3{% endraw %}
 
-### `bit_length($self, /)` {% include api_badge.html kind="added" version="0.3.3-dev" %}
+### `bit_length($self, /)`
 
 {% raw %}Number of bits necessary to represent self in binary.
 
@@ -68,11 +68,11 @@ Also known as the population count.
 >>> (37).bit_length()
 6{% endraw %}
 
-### `conjugate($self, /)` {% include api_badge.html kind="added" version="0.3.3-dev" %}
+### `conjugate($self, /)`
 
 {% raw %}Returns self, the complex conjugate of any int.{% endraw %}
 
-### `from_bytes($type, /, bytes, byteorder='big', *, signed=False)` {% include api_badge.html kind="added" version="0.3.3-dev" %}
+### `from_bytes($type, /, bytes, byteorder='big', *, signed=False)`
 
 *classmethod*
 
@@ -94,11 +94,11 @@ Also known as the population count.
     Indicates whether two's complement is used to represent the
     integer.{% endraw %}
 
-### `is_integer($self, /)` {% include api_badge.html kind="added" version="0.3.3-dev" %}
+### `is_integer($self, /)`
 
 {% raw %}Returns True. Exists for duck type compatibility with float.is_integer.{% endraw %}
 
-### `to_bytes($self, /, length=1, byteorder='big', *, signed=False)` {% include api_badge.html kind="added" version="0.3.3-dev" %}
+### `to_bytes($self, /, length=1, byteorder='big', *, signed=False)`
 
 {% raw %}Return an array of bytes representing an integer.
 

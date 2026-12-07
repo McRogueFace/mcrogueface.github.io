@@ -6,7 +6,7 @@ mcrf:
     - Music
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
@@ -35,7 +35,7 @@ Pause the music. Use play() to resume from the paused position.
 
 {% endraw %}
 
-### `play() -> None` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `play() -> None`
 
 {% raw %}play() -> None
 

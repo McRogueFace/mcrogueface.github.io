@@ -6,11 +6,11 @@ mcrf:
     - ColorLayer
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# ColorLayer {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+# ColorLayer
 
 {% raw %}ColorLayer(name=None, z_index=-1, grid_size=None, grid=None)
 
@@ -107,7 +107,7 @@ Args:
     unknown: Color for never-seen cells
 {% endraw %}
 
-### `apply_ranges(source: HeightMap, ranges: list) -> ColorLayer` {% include api_badge.html kind="changed" version="0.3.5-dev" %}
+### `apply_ranges(source: HeightMap, ranges: list) -> ColorLayer`
 
 {% raw %}apply_ranges(source: HeightMap, ranges: list) -> ColorLayer
 
@@ -139,7 +139,7 @@ Returns:
     self for method chaining
 {% endraw %}
 
-### `at(pos: tuple | Vector) or (x: int, y: int) -> Color` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `at(pos: tuple | Vector) or (x: int, y: int) -> Color`
 
 {% raw %}at(pos: tuple | Vector) or (x: int, y: int) -> Color
 
@@ -204,7 +204,7 @@ Args:
     color: Color object or (r, g, b[, a]) tuple
 {% endraw %}
 
-### `fill_rect(pos: tuple, size: tuple, color: Color) -> None` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `fill_rect(pos: tuple, size: tuple, color: Color) -> None`
 
 {% raw %}fill_rect(pos: tuple, size: tuple, color: Color) -> None
 
@@ -216,7 +216,7 @@ Args:
     color: Color object or (r, g, b[, a]) tuple
 {% endraw %}
 
-### `set(pos, color: Color) -> None` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `set(pos, color: Color) -> None`
 
 {% raw %}set(pos, color: Color) -> None
 

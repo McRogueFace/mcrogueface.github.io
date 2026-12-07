@@ -6,11 +6,11 @@ mcrf:
     - MouseButton
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# MouseButton {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+# MouseButton
 
 {% raw %}Enum representing mouse buttons and scroll wheel.
 
@@ -74,7 +74,7 @@ Also known as the population count.
 
 {% raw %}Returns self, the complex conjugate of any int.{% endraw %}
 
-### `from_bytes($type, /, bytes, byteorder='big', *, signed=False)` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `from_bytes($type, /, bytes, byteorder='big', *, signed=False)`
 
 *classmethod*
 
@@ -100,7 +100,7 @@ Also known as the population count.
 
 {% raw %}Returns True. Exists for duck type compatibility with float.is_integer.{% endraw %}
 
-### `to_bytes($self, /, length=1, byteorder='big', *, signed=False)` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `to_bytes($self, /, length=1, byteorder='big', *, signed=False)`
 
 {% raw %}Return an array of bytes representing an integer.
 

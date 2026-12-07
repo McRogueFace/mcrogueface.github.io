@@ -6,11 +6,11 @@ mcrf:
     - Caption
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# Caption {% include api_badge.html kind="changed" version="0.3.3-dev" %}
+# Caption
 
 {% raw %}Caption(pos=None, font=None, text='', **kwargs)
 
@@ -72,24 +72,24 @@ Attributes:
 
 | Property | Description |
 | --- | --- |
-| `advance` {% include api_badge.html kind="added" version="0.3.2-dev" %} | {% raw %}Pen advance of the text in pixels (float, read-only): sum of glyph advances plus kerning for the widest line. Unlike w, it includes trailing spaces and side bearings, so it is where the next span starts. Unaffected by outline. 0 under MCRF_HEADLESS builds (no font metrics).{% endraw %} |
+| `advance` | {% raw %}Pen advance of the text in pixels (float, read-only): sum of glyph advances plus kerning for the widest line. Unlike w, it includes trailing spaces and side bearings, so it is where the next span starts. Unaffected by outline. 0 under MCRF_HEADLESS builds (no font metrics).{% endraw %} |
 | `align` | {% raw %}Alignment relative to parent bounds (Alignment enum or None). When set, position is automatically calculated when parent is assigned or resized. Set to None to disable alignment and use manual positioning.{% endraw %} |
-| `ascent` {% include api_badge.html kind="added" version="0.3.3-dev" %} | {% raw %}Font ascent at this caption's font_size, in px above the baseline (float, read-only). Raises ValueError if the font has no metrics at that size; RuntimeError in an MCRF_HEADLESS build (no font rasterizer).{% endraw %} |
-| `baseline` {% include api_badge.html kind="added" version="0.3.3-dev" %} | {% raw %}Which line of the first text line sits at pos.y (TextBaseline). TOP: the line top, baseline at pos.y + font ascent, so a caption at a grid cell's top-left draws over that cell. BASELINE: pos.y is the baseline. EM_TOP: baseline at pos.y + font_size (the pre-0.3.3 placement). Defaults to mcrfpy.default_text_baseline as it was when the caption was made. Bounds, w, h and advance follow the drawn text.{% endraw %} |
-| `baseline_y` {% include api_badge.html kind="added" version="0.3.3-dev" %} | {% raw %}Y of the first line's baseline where the text starts, in parent coordinates (float, read-only): y + ascent for TOP, y for BASELINE, y + font_size for EM_TOP (less origin.y, and rotated with the text). Raises like ascent.{% endraw %} |
-| `bounds` | {% raw %}Axis-aligned bounding box (tuple, read-only) as a (pos, size) pair of Vectors: (Vector(x, y), Vector(width, height)).{% endraw %} |
-| `descent` {% include api_badge.html kind="added" version="0.3.3-dev" %} | {% raw %}Font descent at this caption's font_size, in px below the baseline, positive (float, read-only). Raises like ascent.{% endraw %} |
+| `ascent` | {% raw %}Font ascent at this caption's font_size, in px above the baseline (float, read-only). Raises ValueError if the font has no metrics at that size; RuntimeError in an MCRF_HEADLESS build (no font rasterizer).{% endraw %} |
+| `baseline` | {% raw %}Which line of the first text line sits at pos.y (TextBaseline). TOP: the line top, baseline at pos.y + font ascent, so a caption at a grid cell's top-left draws over that cell. BASELINE: pos.y is the baseline. EM_TOP: baseline at pos.y + font_size (the pre-0.3.3 placement). Defaults to mcrfpy.default_text_baseline as it was when the caption was made. Bounds, w, h and advance follow the drawn text.{% endraw %} |
+| `baseline_y` | {% raw %}Y of the first line's baseline where the text starts, in parent coordinates (float, read-only): y + ascent for TOP, y for BASELINE, y + font_size for EM_TOP (less origin.y, and rotated with the text). Raises like ascent.{% endraw %} |
+| `bounds` {% include api_badge.html kind="changed" version="0.5.0-dev" %} | {% raw %}Axis-aligned bounding box (tuple, read-only) as a (pos, size) pair of Vectors: (Vector(x, y), Vector(width, height)). It is the box the object covers, in its parent's coordinates, and its corner is not always pos: a Frame, Sprite, Grid or Viewport3D starts at pos; a Circle or Arc is centred on pos (the outline or thickness included); a Line's box surrounds its endpoints widened by thickness, around pos (its midpoint); a Caption's box is its glyphs, which start past pos by their bearing. A click inside the box, on the shape, hits it.{% endraw %} |
+| `descent` | {% raw %}Font descent at this caption's font_size, in px below the baseline, positive (float, read-only). Raises like ascent.{% endraw %} |
 | `fill_color` | {% raw %}Fill color of the text (Color). Returns a copy; modifying components requires reassignment. For animation, use 'fill_color.r', 'fill_color.g', etc.{% endraw %} |
 | `font` | {% raw %}Font used for text rendering (Font, read-only). Reflects the engine default font when none was provided at construction.{% endraw %} |
-| `font_size` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}Font size in pixels (int), 0 to 2048. Raises ValueError outside that range.{% endraw %} |
-| `global_bounds` | {% raw %}Axis-aligned bounding box in screen coordinates (tuple, read-only) as a (pos, size) pair of Vectors: (Vector(x, y), Vector(width, height)).{% endraw %} |
+| `font_size` | {% raw %}Font size in pixels (int), 0 to 2048. Raises ValueError outside that range.{% endraw %} |
+| `global_bounds` {% include api_badge.html kind="changed" version="0.5.0-dev" %} | {% raw %}Axis-aligned bounding box in screen coordinates (tuple, read-only) as a (pos, size) pair of Vectors: (Vector(x, y), Vector(width, height)). It is bounds moved by the parent chain's offset, so with no parent it equals bounds.{% endraw %} |
 | `global_position` | {% raw %}Global screen position (read-only). Calculates absolute position by walking up the parent chain.{% endraw %} |
 | `grid_pos` | {% raw %}Position in grid tile coordinates (Vector). Only valid when parent is a Grid.{% endraw %} |
 | `grid_size` | {% raw %}Size in grid tile coordinates (Vector). Only valid when parent is a Grid.{% endraw %} |
 | `h` | {% raw %}Text height in pixels (float, read-only).{% endraw %} |
 | `horiz_margin` | {% raw %}Horizontal margin override (float, 0 = use general margin). Invalid for vertically-centered alignments (TOP_CENTER, BOTTOM_CENTER, CENTER).{% endraw %} |
 | `hovered` | {% raw %}Whether mouse is currently over this element (read-only). Updated automatically by the engine during mouse movement.{% endraw %} |
-| `line_height` {% include api_badge.html kind="added" version="0.3.3-dev" %} | {% raw %}Baseline-to-baseline distance between lines of multi-line text at this font_size, in px (float, read-only). Raises like ascent.{% endraw %} |
+| `line_height` | {% raw %}Baseline-to-baseline distance between lines of multi-line text at this font_size, in px (float, read-only). Raises like ascent.{% endraw %} |
 | `margin` | {% raw %}General margin from edge when aligned (float). Applied to both horizontal and vertical edges unless overridden. Invalid for CENTER alignment (raises ValueError).{% endraw %} |
 | `name` | {% raw %}Name for finding elements (str).{% endraw %} |
 | `on_click` | {% raw %}Callable executed when object is clicked. Function receives (pos: Vector, button: MouseButton, action: InputState).{% endraw %} |
@@ -98,11 +98,11 @@ Attributes:
 | `on_move` | {% raw %}Callback for mouse movement within bounds. Called with (pos: Vector) for each mouse movement while inside. Performance note: Called frequently during movement - keep handlers fast.{% endraw %} |
 | `opacity` | {% raw %}Opacity level (0.0 = transparent, 1.0 = opaque). Automatically clamped to valid range [0.0, 1.0].{% endraw %} |
 | `origin` | {% raw %}Transform origin as Vector (pivot point for rotation). Default (0,0) is top-left; set to (w/2, h/2) to rotate around center.{% endraw %} |
-| `outline` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}Thickness of the text outline border in pixels (float), 0 to 2048. Raises ValueError outside that range.{% endraw %} |
+| `outline` | {% raw %}Thickness of the text outline border in pixels (float), 0 to 2048. Raises ValueError outside that range.{% endraw %} |
 | `outline_color` | {% raw %}Outline color of the text (Color). Returns a copy; modifying components requires reassignment. For animation, use 'outline_color.r', 'outline_color.g', etc.{% endraw %} |
 | `parent` | {% raw %}Parent drawable. Get: Returns the parent Frame/Grid if nested, or None if at scene level. Set: Assign a Frame/Grid to reparent, or None to remove from parent.{% endraw %} |
 | `pos` | {% raw %}Position as (x, y) Vector.{% endraw %} |
-| `rotate_with_camera` {% include api_badge.html kind="changed" version="0.2.8-dev" %} | {% raw %}Whether to rotate visually with parent Grid's camera_rotation (bool). False (default): stay screen-aligned. True: tilt with camera. Only affects children of a Grid; ignored for other parents.{% endraw %} |
+| `rotate_with_camera` | {% raw %}Whether to rotate visually with parent Grid's camera_rotation (bool). False (default): stay screen-aligned. True: tilt with camera. Only affects children of a Grid; ignored for other parents.{% endraw %} |
 | `rotation` | {% raw %}Rotation angle in degrees (clockwise around origin). Animatable property.{% endraw %} |
 | `shader` | {% raw %}Shader for GPU visual effects (Shader or None). When set, the drawable is rendered through the shader program. Set to None to disable shader effects.{% endraw %} |
 | `size` | {% raw %}Text dimensions as Vector (read-only).{% endraw %} |
@@ -117,7 +117,7 @@ Attributes:
 
 ## Methods
 
-### `animate(property: str, target: Any, duration: float, easing=None, delta=False, loop=False, callback=None, conflict_mode='replace') -> Animation` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+### `animate(property: str, target: Any, duration: float, easing=None, delta=False, loop=False, callback=None, conflict_mode='replace') -> Animation`
 
 {% raw %}animate(property: str, target: Any, duration: float, easing=None, delta=False, loop=False, callback=None, conflict_mode='replace') -> Animation
 

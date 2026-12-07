@@ -6,11 +6,11 @@ mcrf:
     - Font
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# Font {% include api_badge.html kind="changed" version="0.3.3-dev" %}
+# Font
 
 {% raw %}Font(filename: str)
 
@@ -36,7 +36,7 @@ Methods:
 
 ## Methods
 
-### `metrics(size: int) -> tuple[float, float, float]` {% include api_badge.html kind="added" version="0.3.3-dev" %}
+### `metrics(size: int) -> tuple[float, float, float]`
 
 {% raw %}metrics(size: int) -> tuple[float, float, float]
 

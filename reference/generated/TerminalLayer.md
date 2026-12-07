@@ -6,11 +6,11 @@ mcrf:
     - TerminalLayer
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
-# TerminalLayer {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+# TerminalLayer {% include api_badge.html kind="changed" version="0.5.0-dev" %}
 
 {% raw %}TerminalLayer(name=None, z_index=-1, texture=None, grid_size=None, grid=None, scrollback=1000, on_output=None)
 
@@ -43,11 +43,11 @@ sheared), underline (single, double, curly, dotted, dashed; in the SGR 58 colour
 overline are quads at the font's metrics, blink
 follows blink_interval on the engine clock. The cursor is drawn over the cached chunks.
 Glyph coverage: code page 437 is the baseline, meaning the engine rasterises those characters
-correctly when the font has them; glyphs beyond it are extras. The bundled font
-(mcrfpy.default_font) does not have all of code page 437: 42 characters are missing, among them
-the card suits, the smiley faces and the triangles; use a font that has them if you need them.
-Test the ones your program uses (Texture.missing / clipped) and ship a prebuilt texture if a font
-does not convert cleanly; a codepoint the atlas lacks draws the box tile.
+correctly when the font has them; glyphs beyond it are extras. The engine font
+(mcrfpy.default_font) has all of code page 437, none clipped: pass codepoints=Texture.cp437()
+to from_font for an atlas of it. With another font, test the characters your program uses
+(Texture.missing / clipped) and ship a prebuilt texture if it does not convert cleanly;
+a codepoint the atlas lacks draws the box tile.
 Default-background cells are transparent unless background is set. Reverse video (DECSCNM) swaps
 the default colours only; cells with explicit colours keep them (as Ghostty draws it).
 
@@ -69,16 +69,16 @@ scrolled-back history is selectable. A cell joins the selection once the pointer
 a drag past the edge stops at the edge (no autoscroll); no double/triple-click word or line
 selection. Selected cells are drawn with foreground and background swapped. selected_text() reads
 it (None when there is none), on_select is called with it when the drag ends, clear_selection()
-removes it. A drag released outside the Grid (the release never reaches mouse()) ends where the
-layer last saw it, as a release there would have, once the pointer comes back with the button up
-or at the next left press (#590; mouse capture is the full fix). It belongs to the cells, not the text: output elsewhere, scroll() and resize() keep
+removes it. A drag released outside the Grid ends there: the Grid holds the mouse capture from the
+press (#590), so the release reaches on_click, and mouse() stops the drag at the edge. A release
+that never reaches mouse() ends the drag where the layer last saw it at the next left press. It belongs to the cells, not the text: output elsewhere, scroll() and resize() keep
 it (it moves into history with its rows and reflows with them; it is gone once its rows are
 pruned from the scrollback, though with scrollback=0 the emulator leaves it on whatever scrolls
 into their place), and output that rewrites selected cells leaves them selected with the new text.
 Cleared by: a press of any mouse button (the wheel excepted), input typed to the program (a key
 press or repeat that sends bytes, text(), paste()), clear_selection(), a full reset (RIS) and a
-screen switch (alternate screen on or off; a drag in progress then selects nothing). The engine
-does not write the system clipboard: copy the text in on_select.
+screen switch (alternate screen on or off; a drag in progress then selects nothing). To copy
+each selection to the clipboard: term.on_select = mcrfpy.clipboard.set (#592).
 
 Mouse wheel: nothing is bound to it; the program decides what it means, and mouse_tracking,
 alt_screen and alternate_scroll tell a handler which. In a wheel handler (up is True for SCROLL_UP):
@@ -99,34 +99,34 @@ See also: TerminalLayer guide (docs/terminal.md)
 
 | Property | Description |
 | --- | --- |
-| `alt_screen` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Whether the program is on the alternate screen (modes 47/1047/1049) (bool, read-only). The alternate screen has no history: scroll() does nothing there.{% endraw %} |
-| `alternate_scroll` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Whether alternate scroll, mode 1007, is on (bool, read-only). It is True by default (ghostty's default) until the program turns it off: on the alternate screen the wheel should then send Up/Down keys.{% endraw %} |
-| `background` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}The terminal's default background (Color \| None). None (default): cells with the default background draw nothing, so what is under the layer shows; a background query (OSC 11) is then answered with the emulator's nominal black. A Color is drawn for them and is what OSC 11 reports. Explicit SGR backgrounds always draw. OSC 10 and 12 report the default foreground.{% endraw %} |
-| `blink_interval` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Seconds per blink phase on the engine clock (float \| None). None draws blinking cells and a blinking cursor steady. Default 0.5. Costs nothing while nothing blinks.{% endraw %} |
-| `chunk_repaints` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Chunk textures this layer has repainted since it was made (int, read-only); for checking that output repaints only what changed.{% endraw %} |
-| `cursor` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %} | {% raw %}The cursor's cell (x, y), or None while the cursor is scrolled out of view (tuple \| None, read-only). Still a position while the program hides the cursor (cursor_visible False).{% endraw %} |
-| `cursor_style` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}The cursor shape the program asked for: 'block', 'bar', 'underline' or 'block_hollow' (str, read-only).{% endraw %} |
-| `cursor_visible` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Whether the program shows the cursor, set with DECTCEM (bool, read-only).{% endraw %} |
-| `grid` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Parent Grid or None (Grid \| None). Setting manages layer association and handles lazy allocation.{% endraw %} |
-| `grid_size` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Layer dimensions as (width, height) tuple (tuple, read-only).{% endraw %} |
-| `mouse_tracking` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Whether the program asked for mouse events with mode 1000, 1002 or 1003 (bool, read-only). If so, forward the wheel with mouse(). X10 (mode 9) is deliberately excluded, because ghostty does not report the wheel in X10.{% endraw %} |
-| `name` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Layer name (str, read-only). Used for Grid.layer(name) lookup.{% endraw %} |
-| `on_output` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %} | {% raw %}Where the terminal's bytes for the program go (Callable \| None): called with one bytes argument for the replies to queries during write, and for the input encoded by key, text, mouse, paste and focus. With None, replies to write() are dropped (a write-only display is fine) and key, text, mouse, paste and focus raise RuntimeError.{% endraw %} |
-| `on_select` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %} | {% raw %}What to call when a mouse selection completes (Callable \| None): called with the selected text, a str (as selected_text() returns it), on the left-button release that ends a drag which selected something (or, when that release never reached mouse(), #590, on the motion or press that ends the drag in its place). Default None. A click without a drag selects nothing and calls nothing. It runs inside the mouse() call that delivered the release, and an exception from it propagates out of that call (the selection stays). To copy to the system clipboard, hand the text to your own clipboard code; the engine does not write it. Selecting goes through mouse(), which raises while on_output is None.{% endraw %} |
-| `palette` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}The 256-colour palette in use, OSC 4 changes included (list, of 256 Color). Setting a sequence of 256 colours replaces the default palette; None restores the built-in one.{% endraw %} |
-| `scroll_offset` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %} | {% raw %}Rows the viewport is scrolled back into history (int); 0 is the live screen. An attached layer is never resized (its size is its Grid's); resize() on a detached layer keeps the line at the top of a scrolled-back view and adjusts this to match.{% endraw %} |
-| `scroll_on_input` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Whether input returns a scrolled-back viewport to the live screen (bool). Default True. Only input that sends bytes to the program snaps (sets scroll_offset to 0): a key press or repeat that encodes bytes (a modifier alone sends none), text(), and an accepted paste(). A mouse button press while the program has mouse reporting on and the view is scrolled back is swallowed: nothing is sent and the view does not snap (its release and motion are swallowed with it). Releases, motion, focus(), wheel steps and the layer's own writes (print(), move(), clear(), set(), fill(), ...) do not snap, nor do scroll() and the scroll_offset setter. With scroll_on_input False nothing snaps and nothing is swallowed.{% endraw %} |
-| `scrollback` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %} | {% raw %}Lines of history asked for at construction (int, read-only). Approximate: history is trimmed a memory page at a time, and a page is about 570 rows at 80 columns (more when narrower). The layer holds at most scrollback rows or one page, whichever is larger, and up to one page fewer just after a trim: the default 1000 holds between about 430 and 1000 rows at 80 columns. Ask for more than you need; 0 keeps none. Very large values are bounded only by memory.{% endraw %} |
-| `scrollback_rows` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Rows of history currently held (int, read-only).{% endraw %} |
-| `show_cursor` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Whether the layer draws the cursor at all (bool). Default True.{% endraw %} |
-| `texture` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}The font atlas the cells are drawn from (Texture). Must be built by Texture.from_font; a new one re-maps every cell. None assigns the shared default atlas (mcrfpy.default_font at 16 px).{% endraw %} |
-| `title` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}The window title the program set with OSC 0/2 (str, read-only). The emulator keeps at most 1024 bytes of it; an OSC sequence of about 4 KB or more, or a title that is not valid UTF-8, is ignored and the previous title stays.{% endraw %} |
-| `visible` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Whether the layer is rendered (bool).{% endraw %} |
-| `z_index` {% include api_badge.html kind="added" version="0.3.7-dev" %} | {% raw %}Layer z-order (int). Negative values render below entities.{% endraw %} |
+| `alt_screen` | {% raw %}Whether the program is on the alternate screen (modes 47/1047/1049) (bool, read-only). The alternate screen has no history: scroll() does nothing there.{% endraw %} |
+| `alternate_scroll` | {% raw %}Whether alternate scroll, mode 1007, is on (bool, read-only). It is True by default (ghostty's default) until the program turns it off: on the alternate screen the wheel should then send Up/Down keys.{% endraw %} |
+| `background` | {% raw %}The terminal's default background (Color \| None). None (default): cells with the default background draw nothing, so what is under the layer shows; a background query (OSC 11) is then answered with the emulator's nominal black. A Color is drawn for them and is what OSC 11 reports. Explicit SGR backgrounds always draw. OSC 10 and 12 report the default foreground.{% endraw %} |
+| `blink_interval` | {% raw %}Seconds per blink phase on the engine clock (float \| None). None draws blinking cells and a blinking cursor steady. Default 0.5. Costs nothing while nothing blinks.{% endraw %} |
+| `chunk_repaints` | {% raw %}Chunk textures this layer has repainted since it was made (int, read-only); for checking that output repaints only what changed.{% endraw %} |
+| `cursor` | {% raw %}The cursor's cell (x, y), or None while the cursor is scrolled out of view (tuple \| None, read-only). Still a position while the program hides the cursor (cursor_visible False).{% endraw %} |
+| `cursor_style` | {% raw %}The cursor shape the program asked for: 'block', 'bar', 'underline' or 'block_hollow' (str, read-only).{% endraw %} |
+| `cursor_visible` | {% raw %}Whether the program shows the cursor, set with DECTCEM (bool, read-only).{% endraw %} |
+| `grid` | {% raw %}Parent Grid or None (Grid \| None). Setting manages layer association and handles lazy allocation.{% endraw %} |
+| `grid_size` | {% raw %}Layer dimensions as (width, height) tuple (tuple, read-only).{% endraw %} |
+| `mouse_tracking` | {% raw %}Whether the program asked for mouse events with mode 1000, 1002 or 1003 (bool, read-only). If so, forward the wheel with mouse(). X10 (mode 9) is deliberately excluded, because ghostty does not report the wheel in X10.{% endraw %} |
+| `name` | {% raw %}Layer name (str, read-only). Used for Grid.layer(name) lookup.{% endraw %} |
+| `on_output` | {% raw %}Where the terminal's bytes for the program go (Callable \| None): called with one bytes argument for the replies to queries during write, and for the input encoded by key, text, mouse, paste and focus. With None, replies to write() are dropped (a write-only display is fine) and key, text, mouse, paste and focus raise RuntimeError.{% endraw %} |
+| `on_select` {% include api_badge.html kind="changed" version="0.5.0-dev" %} | {% raw %}What to call when a mouse selection completes (Callable \| None): called with the selected text, a str (as selected_text() returns it), on the left-button release that ends a drag which selected something (or, when that release never reached mouse(), #590, on the left press that ends the drag in its place). Default None. A click without a drag selects nothing and calls nothing. It runs inside the mouse() call that delivered the release, and an exception from it propagates out of that call (the selection stays). To copy each selection to the clipboard, set on_select = mcrfpy.clipboard.set (#592). Selecting goes through mouse(), which raises while on_output is None.{% endraw %} |
+| `palette` | {% raw %}The 256-colour palette in use, OSC 4 changes included (list, of 256 Color). Setting a sequence of 256 colours replaces the default palette; None restores the built-in one.{% endraw %} |
+| `scroll_offset` | {% raw %}Rows the viewport is scrolled back into history (int); 0 is the live screen. An attached layer is never resized (its size is its Grid's); resize() on a detached layer keeps the line at the top of a scrolled-back view and adjusts this to match.{% endraw %} |
+| `scroll_on_input` | {% raw %}Whether input returns a scrolled-back viewport to the live screen (bool). Default True. Only input that sends bytes to the program snaps (sets scroll_offset to 0): a key press or repeat that encodes bytes (a modifier alone sends none), text(), and an accepted paste(). A mouse button press while the program has mouse reporting on and the view is scrolled back is swallowed: nothing is sent and the view does not snap (its release and motion are swallowed with it). Releases, motion, focus(), wheel steps and the layer's own writes (print(), move(), clear(), set(), fill(), ...) do not snap, nor do scroll() and the scroll_offset setter. With scroll_on_input False nothing snaps and nothing is swallowed.{% endraw %} |
+| `scrollback` | {% raw %}Lines of history asked for at construction (int, read-only). Approximate: history is trimmed a memory page at a time, and a page is about 570 rows at 80 columns (more when narrower). The layer holds at most scrollback rows or one page, whichever is larger, and up to one page fewer just after a trim: the default 1000 holds between about 430 and 1000 rows at 80 columns. Ask for more than you need; 0 keeps none. Very large values are bounded only by memory.{% endraw %} |
+| `scrollback_rows` | {% raw %}Rows of history currently held (int, read-only).{% endraw %} |
+| `show_cursor` | {% raw %}Whether the layer draws the cursor at all (bool). Default True.{% endraw %} |
+| `texture` {% include api_badge.html kind="changed" version="0.5.0-dev" %} | {% raw %}The font atlas the cells are drawn from (Texture). Must be built by Texture.from_font; a new one re-maps every cell. None assigns the shared default atlas (mcrfpy.default_font at 16 px); if the engine font cannot be loaded, that raises RuntimeError with the OSError naming the font path as its cause.{% endraw %} |
+| `title` | {% raw %}The window title the program set with OSC 0/2 (str, read-only). The emulator keeps at most 1024 bytes of it; an OSC sequence of about 4 KB or more, or a title that is not valid UTF-8, is ignored and the previous title stays.{% endraw %} |
+| `visible` | {% raw %}Whether the layer is rendered (bool).{% endraw %} |
+| `z_index` | {% raw %}Layer z-order (int). Negative values render below entities.{% endraw %} |
 
 ## Methods
 
-### `apply_ranges(source: HeightMap, ranges: list) -> TerminalLayer` {% include api_badge.html kind="added" version="0.3.7-dev" %}
+### `apply_ranges(source: HeightMap, ranges: list) -> TerminalLayer`
 
 {% raw %}apply_ranges(source: HeightMap, ranges: list) -> TerminalLayer
 
@@ -143,7 +143,7 @@ Raises:
     ValueError: A tile has no codepoint, has zero width, or is a wide glyph; nothing is printed
 {% endraw %}
 
-### `apply_threshold(source: HeightMap, range: tuple, tile: int) -> TerminalLayer` {% include api_badge.html kind="added" version="0.3.7-dev" %}
+### `apply_threshold(source: HeightMap, range: tuple, tile: int) -> TerminalLayer`
 
 {% raw %}apply_threshold(source: HeightMap, range: tuple, tile: int) -> TerminalLayer
 
@@ -161,7 +161,7 @@ Raises:
     ValueError: The tile has no codepoint, has zero width, or is a wide glyph (cells are set one by one); nothing is printed
 {% endraw %}
 
-### `at(pos) -> int` {% include api_badge.html kind="added" version="0.3.7-dev" %}
+### `at(pos) -> int`
 
 {% raw %}at(pos) -> int
 
@@ -177,7 +177,7 @@ Raises:
     IndexError: If coordinates are out of bounds
 {% endraw %}
 
-### `clear() -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %}
+### `clear() -> None`
 
 {% raw %}clear() -> None
 
@@ -185,7 +185,7 @@ Reset attributes, erase the screen to the default background and move the cursor
 
 {% endraw %}
 
-### `clear_line(y: int = None) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %}
+### `clear_line(y: int = None) -> None`
 
 {% raw %}clear_line(y: int = None) -> None
 
@@ -198,7 +198,7 @@ Raises:
     IndexError: y is outside the layer
 {% endraw %}
 
-### `clear_selection() -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %}
+### `clear_selection() -> None`
 
 {% raw %}clear_selection() -> None
 
@@ -206,7 +206,7 @@ Remove the mouse selection and its highlight (for example after copying it). Not
 
 {% endraw %}
 
-### `edit() -> context manager` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `edit() -> context manager`
 
 {% raw %}edit() -> context manager
 
@@ -217,7 +217,7 @@ Note:
     Writing through the view fails: TypeError from a memoryview (cannot modify read-only memory), BufferError from a consumer that asks for a writable buffer (e.g. numpy with write access).
 {% endraw %}
 
-### `fill(index: int | str) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `fill(index: int | str) -> None`
 
 {% raw %}fill(index: int | str) -> None
 
@@ -230,7 +230,7 @@ Raises:
     ValueError: As for set()
 {% endraw %}
 
-### `fill_rect(pos: tuple, size: tuple, index: int | str) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `fill_rect(pos: tuple, size: tuple, index: int | str) -> None`
 
 {% raw %}fill_rect(pos: tuple, size: tuple, index: int | str) -> None
 
@@ -245,7 +245,7 @@ Raises:
     ValueError: As for set()
 {% endraw %}
 
-### `focus(gained: bool) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `focus(gained: bool) -> None` {% include api_badge.html kind="changed" version="0.5.0-dev" %}
 
 {% raw %}focus(gained: bool) -> None
 
@@ -256,9 +256,12 @@ Args:
 
 Raises:
     RuntimeError: on_output is None (checked first, whatever the event)
+
+Note:
+    To follow the window's focus (#591): window.on_focus = lambda: term.focus(True) and window.on_unfocus = lambda: term.focus(False).
 {% endraw %}
 
-### `key(key: Key, state: InputState = InputState.PRESSED, mods=None) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `key(key: Key, state: InputState = InputState.PRESSED, mods=None) -> None`
 
 {% raw %}key(key: Key, state: InputState = InputState.PRESSED, mods=None) -> None
 
@@ -281,7 +284,7 @@ Note:
 See also: TerminalLayer guide (docs/terminal.md)
 {% endraw %}
 
-### `mouse(pos, button: MouseButton = None, state: InputState = None, mods=None) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `mouse(pos, button: MouseButton = None, state: InputState = None, mods=None) -> None` {% include api_badge.html kind="changed" version="0.5.0-dev" %}
 
 {% raw %}mouse(pos, button: MouseButton = None, state: InputState = None, mods=None) -> None
 
@@ -300,12 +303,12 @@ Raises:
     ValueError: pos is not finite (NaN or infinite), state is REPEATED, or state is PRESSED or RELEASED with button None
 
 Note:
-    Motion is reported only in the modes that report it: 1002 while a button is held, 1003 always; 1000 and X10 (9) report presses and releases only. A release outside the layer is never seen if the caller does not deliver it. A selection drag whose release was lost (#590: released outside the Grid) ends at the drag's last position when plain motion arrives after the engine saw a left release, or at the next left press; any other button stays held for later motion.
+    Motion is reported only in the modes that report it: 1002 while a button is held, 1003 always; 1000 and X10 (9) report presses and releases only. A release outside the layer is seen when the caller delivers it: wired to a Grid's on_click and on_move, the mouse capture (#590, mcrfpy.mouse.capture) delivers the release and the motion wherever they are made, and a position outside the layer reports the nearest edge cell. A selection drag whose release never reaches mouse() ends at the drag's last position at the next left press; any other button stays held.
 
 See also: TerminalLayer guide (docs/terminal.md)
 {% endraw %}
 
-### `move(pos) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %}
+### `move(pos) -> None`
 
 {% raw %}move(pos) -> None
 
@@ -318,7 +321,7 @@ Raises:
     IndexError: The cell is outside the layer
 {% endraw %}
 
-### `paste(text: str, allow_unsafe: bool = False) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `paste(text: str, allow_unsafe: bool = False) -> None` {% include api_badge.html kind="changed" version="0.5.0-dev" %}
 
 {% raw %}paste(text: str, allow_unsafe: bool = False) -> None
 
@@ -333,9 +336,12 @@ Raises:
 
 Raises:
     ValueError: The text could run commands (a line break while bracketed paste is off, or a bracketed-paste end sequence) and allow_unsafe is False; nothing is sent
+
+Note:
+    To paste the clipboard (#592): term.paste(mcrfpy.clipboard.get()), for example from a Ctrl+Shift+V handler in on_key.
 {% endraw %}
 
-### `print(text: str, pos=None, fg=None, bg=None, bold=False, italic=False, underline=False, blink=False, inverse=False, strike=False, faint=False) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %}
+### `print(text: str, pos=None, fg=None, bg=None, bold=False, italic=False, underline=False, blink=False, inverse=False, strike=False, faint=False) -> None`
 
 {% raw %}print(text: str, pos=None, fg=None, bg=None, bold=False, italic=False, underline=False, blink=False, inverse=False, strike=False, faint=False) -> None
 
@@ -361,7 +367,7 @@ Raises:
     IndexError: pos is outside the layer
 {% endraw %}
 
-### `resize(cols: int, rows: int) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `resize(cols: int, rows: int) -> None`
 
 {% raw %}resize(cols: int, rows: int) -> None
 
@@ -383,7 +389,7 @@ Note:
 See also: TerminalLayer guide (docs/terminal.md)
 {% endraw %}
 
-### `screen_text() -> str` {% include api_badge.html kind="added" version="0.3.7-dev" %}
+### `screen_text() -> str`
 
 {% raw %}screen_text() -> str
 
@@ -394,7 +400,7 @@ Returns:
     str
 {% endraw %}
 
-### `scroll(rows: int) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `scroll(rows: int) -> None`
 
 {% raw %}scroll(rows: int) -> None
 
@@ -410,7 +416,7 @@ Note:
     On the alternate screen (alt_screen) there is no history and this does nothing; it does not raise.
 {% endraw %}
 
-### `selected_text() -> str | None` {% include api_badge.html kind="added" version="0.3.7-dev" %}
+### `selected_text() -> str | None`
 
 {% raw %}selected_text() -> str | None
 
@@ -424,7 +430,7 @@ Note:
     What selects, and what clears a selection: see 'Selection' in the TerminalLayer class docstring.
 {% endraw %}
 
-### `set(pos, index: int | str) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `set(pos, index: int | str) -> None`
 
 {% raw %}set(pos, index: int | str) -> None
 
@@ -444,7 +450,7 @@ Raises:
     IndexError: If coordinates are out of bounds
 {% endraw %}
 
-### `text(text: str) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `text(text: str) -> None`
 
 {% raw %}text(text: str) -> None
 
@@ -460,7 +466,7 @@ Raises:
     ValueError: text contains a control character (send keys with key())
 {% endraw %}
 
-### `write(data: bytes | str) -> None` {% include api_badge.html kind="added" version="0.3.7-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+### `write(data: bytes | str) -> None`
 
 {% raw %}write(data: bytes | str) -> None
 

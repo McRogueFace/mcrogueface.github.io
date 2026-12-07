@@ -6,7 +6,7 @@ mcrf:
     - Module Functions
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
@@ -14,7 +14,7 @@ mcrf:
 
 Top-level functions in the `mcrfpy` module.
 
-## `mcrfpy.advance(ms: int) -> int` {% include api_badge.html kind="added" version="0.2.8-dev" %} {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+## `mcrfpy.advance(ms: int) -> int`
 
 {% raw %}advance(ms: int) -> int
 
@@ -134,7 +134,7 @@ Note:
     Example: find_all('enemy*') finds all elements starting with 'enemy', find_all('*_button') finds all elements ending with '_button'
 {% endraw %}
 
-## `mcrfpy.get_metrics() -> dict` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+## `mcrfpy.get_metrics() -> dict`
 
 {% raw %}get_metrics() -> dict
 
@@ -151,7 +151,7 @@ Note:
     'runtime' and 'simulation_time_ms' are DIFFERENT clocks: runtime is wall time in seconds and advances on its own; simulation_time_ms is simulated MILLISECONDS and moves only when step()/advance() is called, which is headless-only -- in windowed mode it stays 0 and timers run on runtime instead. Rendering costs zero simulation_time_ms, so a screenshot never moves it.
 {% endraw %}
 
-## `mcrfpy.get_random_seed() -> int` {% include api_badge.html kind="added" version="0.2.8-dev" %}
+## `mcrfpy.get_random_seed() -> int`
 
 {% raw %}get_random_seed() -> int
 
@@ -165,7 +165,7 @@ Note:
     Calling this before any randomness is consumed fixes the seed for the rest of the process -- it materialises the value rather than reporting a placeholder. Record it in a run log if reproducibility matters.
 {% endraw %}
 
-## `mcrfpy.lock() -> _LockContext` {% include api_badge.html kind="changed" version="0.3.6-dev" %}
+## `mcrfpy.lock() -> _LockContext`
 
 {% raw %}lock() -> _LockContext
 
@@ -225,7 +225,7 @@ Note:
     When disabled, the grave/tilde key will not open the console. Use this to ship games without debug features.
 {% endraw %}
 
-## `mcrfpy.set_random_seed(seed: int) -> None` {% include api_badge.html kind="added" version="0.2.8-dev" %}
+## `mcrfpy.set_random_seed(seed: int) -> None`
 
 {% raw %}set_random_seed(seed: int) -> None
 
@@ -283,7 +283,7 @@ Note:
     Benchmark filename is auto-generated from PID and timestamp. Use end_benchmark() to stop and get filename.
 {% endraw %}
 
-## `mcrfpy.step(dt: float = None) -> float` {% include api_badge.html kind="changed" version="0.3.7-dev" %}
+## `mcrfpy.step(dt: float = None) -> float`
 
 {% raw %}step(dt: float = None) -> float
 

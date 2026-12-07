@@ -6,7 +6,7 @@ mcrf:
     - SoundBuffer
   diataxis: reference
   source: generated
-  verified: 0.4.0
+  verified: 0.5.0
   verified_commit: ""
 ---
 
@@ -80,7 +80,7 @@ Apply echo effect with delay, feedback, and wet/dry mix.
 
 {% endraw %}
 
-### `from_samples(data: bytes, channels: int, sample_rate: int) -> SoundBuffer` {% include api_badge.html kind="changed" version="0.2.8-dev" %}
+### `from_samples(data: bytes, channels: int, sample_rate: int) -> SoundBuffer`
 
 *classmethod*
 
