@@ -112,7 +112,7 @@ Detailed reference for every McRogueFace object.
 |-----------|------|-------------|
 | [`current_scene`](reference/generated/functions) | Scene | Get or set the active scene: `mcrfpy.current_scene = mcrfpy.Scene("gameplay")` |
 | `scenes` | tuple[str] | Read-only tuple of all scene names |
-| `default_font` | Font | JetBrains Mono font, always available |
+| `default_font` | Font | McRogueFace Mono font, always available |
 | `default_texture` | Texture | Kenney Tiny Dungeon tileset (16x16 sprites) |
 
 ## Module Functions

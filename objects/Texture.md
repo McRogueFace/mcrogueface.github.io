@@ -22,8 +22,8 @@ A `Texture` loads an image file and divides it into a grid of sprites based on t
 ```python
 import mcrfpy
 
-# Load a 16x16 tile sprite sheet
-texture = mcrfpy.Texture("assets/sprites/dungeon.png", 16, 16)
+# Load a 16x16 tile sprite sheet (this one ships with the engine)
+texture = mcrfpy.Texture("assets/kenney_tinydungeon.png", 16, 16)
 
 # Check texture properties
 print(f"Sprite size: {texture.sprite_width}x{texture.sprite_height}")
@@ -113,7 +113,7 @@ player = mcrfpy.Sprite(pos=(32, 0), texture=texture, sprite_index=84)
 
 ```python
 # Load texture
-texture = mcrfpy.Texture("assets/tiles.png", 16, 16)
+texture = mcrfpy.Texture("assets/kenney_tinydungeon.png", 16, 16)
 
 # Create grid using texture
 grid = mcrfpy.Grid(
@@ -138,6 +138,8 @@ grid.entities.append(player)
 ```
 
 ### Texture Manager
+
+The image files named in `preload_all()` are placeholders for your own sprite sheets.
 
 ```python
 class TextureManager:
@@ -181,7 +183,7 @@ def print_texture_info(texture):
     print(f"Grid: {cols} columns x {rows} rows")
     print(f"Total sprites: {texture.sprite_count}")
 
-texture = mcrfpy.Texture("assets/sprites.png", 16, 16)
+texture = mcrfpy.Texture("assets/kenney_tinydungeon.png", 16, 16)
 print_texture_info(texture)
 ```
 
@@ -204,13 +206,15 @@ class AnimatedSprite:
             self.current_frame = (self.current_frame + 1) % self.frame_count
             self.sprite.sprite_index = self.start_index + self.current_frame
 
-# Usage: Character walk animation (frames 0-3)
+# Usage: Character walk animation (frames 0-3 of your own sprite sheet)
 texture = mcrfpy.Texture("assets/character.png", 16, 16)
 sprite = mcrfpy.Sprite(pos=(100, 100), texture=texture, sprite_index=0)
 anim = AnimatedSprite(sprite, start_index=0, frame_count=4)
 ```
 
 ### Different Tile Sizes
+
+The files below are placeholders for your own sheets; the bundled `assets/kenney_tinydungeon.png` is 16x16.
 
 ```python
 # Standard dungeon tiles

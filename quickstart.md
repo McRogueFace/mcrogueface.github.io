@@ -30,7 +30,7 @@ This guide will have you running games and making changes in just a few minutes.
 
 Newer builds may appear on the releases page after this guide was written - grab the most recent one. The code on this page tracks the current engine API.
 
-### 2. Run the Demo Game
+### 2. Run the Engine
 
 Open a terminal/command prompt in the McRogueFace folder and run:
 
@@ -44,13 +44,13 @@ mcrogueface.exe
 ./mcrogueface
 ```
 
-You should see the demo game start up! Use arrow keys to move around, click buttons, and explore what's possible.
+You should see the welcome screen: the McRogueFace title and version, a row of Tiny Dungeon sprites, and hints for running your own game. Press Esc to quit.
 
-### 3. Switch to a Different Game
+### 3. Run Your Own Game
 
-McRogueFace automatically runs `scripts/game.py` on startup. The demo game is already running when you start McRogueFace.
+With no script on the command line, McRogueFace runs `scripts/game.py` from its working directory. In a release package that file holds the welcome screen you just saw, and it is yours to replace. (You can also keep your game in its own file and run it directly: `./mcrogueface path/to/game.py`. If you built the engine from source, do that instead of editing `build/scripts/`, which is overwritten on every build.)
 
-To see a simpler example, you can replace `scripts/game.py` with:
+For a first game, replace `scripts/game.py` with:
 
 ```python
 import mcrfpy
@@ -103,7 +103,7 @@ import mcrfpy
 scene = mcrfpy.Scene("main_menu")
 
 # Load resources
-font = mcrfpy.Font("assets/JetbrainsMono.ttf")
+font = mcrfpy.Font("assets/McRogueFaceMono-Regular.ttf")
 
 # Add a background
 bg = mcrfpy.Frame(pos=(0, 0), size=(1024, 768),

@@ -281,7 +281,7 @@ Audio is class-based - `SoundBuffer`, `Sound`, and `Music` objects:
 ```python
 # Sound effects (short clips)
 buf = mcrfpy.SoundBuffer("assets/sfx/splat1.ogg")
-sound = mcrfpy.Sound(buf)       # or mcrfpy.Sound("assets/sfx/splat2.ogg")
+sound = mcrfpy.Sound(buf)       # or mcrfpy.Sound("assets/sfx/splat1.ogg")
 sound.volume = 80               # 0-100
 sound.play()
 sound.play_varied()             # randomized pitch/volume for natural variation

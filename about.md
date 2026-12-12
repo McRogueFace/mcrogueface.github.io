@@ -43,7 +43,7 @@ Full engines require learning editors, scene formats, and scripting integration.
 
 McRogueFace began in February 2023 as an experiment: could SFML graphics, an embedded Python interpreter, and libtcod's roguelike algorithms live in one binary? The 7-Day Roguelike Challenge turned that experiment into an engine - McRogueFace has been developed through four consecutive 7DRLs (2023-2026), each jam stress-testing the engine against a real deadline.
 
-**Crypt of Sokoban**, a boulder-pushing dungeon crawler built in a single 7DRL week, became the engine's proving ground - and still ships as the demo game you see when you first run McRogueFace.
+**Crypt of Sokoban**, a boulder-pushing dungeon crawler built in a single 7DRL week, became the engine's proving ground. It was the engine's bundled demo game through 0.5; it now lives in its own repository, and a fresh McRogueFace starts with a small welcome screen instead.
 
 Since then the project has shifted from jam-driven features to foundation-first engineering:
 
@@ -68,6 +68,6 @@ McRogueFace is open source under the MIT license.
 - Created by John McCardle. (Blame his wife for the name.)
 - Built with [SFML](https://www.sfml-dev.org/), [libtcod](https://github.com/libtcod/libtcod), and [Python](https://www.python.org/)
 - Inspired by David Churchill's COMP4300 game engine lectures
-- Demo assets include [Kenney's](https://kenney.nl/) Tiny Dungeon tileset
+- The bundled default texture is [Kenney's](https://kenney.nl/) Tiny Dungeon tileset
 
 Contributions are welcome - see the [GitHub repository](https://github.com/jmccardle/McRogueFace) for source, issues, and releases.

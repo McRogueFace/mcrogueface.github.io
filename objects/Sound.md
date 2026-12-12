@@ -20,12 +20,12 @@ The `Sound` class handles short audio effects that load entirely into memory. So
 ## Quick Reference
 
 ```python
-# Load and play a sound effect
-hit_sound = mcrfpy.Sound("assets/audio/hit.wav")
+# Load and play a sound effect (splat1.ogg ships with the engine)
+hit_sound = mcrfpy.Sound("assets/sfx/splat1.ogg")
 hit_sound.volume = 75
 hit_sound.play()
 
-# Looping ambient sound
+# Looping ambient sound (your own file; the engine ships no ambient loop)
 ambient = mcrfpy.Sound("assets/audio/wind.ogg")
 ambient.loop = True
 ambient.play()

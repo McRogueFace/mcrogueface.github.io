@@ -22,8 +22,8 @@ A `Font` loads a TrueType font file (TTF) for use with Caption elements. Fonts a
 ```python
 import mcrfpy
 
-# Load a font
-font = mcrfpy.Font("assets/fonts/DejaVuSans.ttf")
+# Load a font (this one ships with the engine; it is also mcrfpy.default_font)
+font = mcrfpy.Font("assets/McRogueFaceMono-Regular.ttf")
 
 # Use with Caption
 caption = mcrfpy.Caption(
@@ -53,7 +53,7 @@ Raises `IOError` if the font file cannot be loaded.
 
 | Property | Type | Access | Description |
 |----------|------|--------|-------------|
-| `family` | str | read-only | Font family name (e.g., "DejaVu Sans") |
+| `family` | str | read-only | Font family name (e.g., "McRogueFace Mono") |
 | `source` | str | read-only | Path to the loaded font file |
 
 ## Examples
@@ -64,7 +64,7 @@ Raises `IOError` if the font file cannot be loaded.
 import mcrfpy
 
 # Load font
-font = mcrfpy.Font("assets/fonts/monospace.ttf")
+font = mcrfpy.Font("assets/McRogueFaceMono-Regular.ttf")
 
 # Create a scene to hold the caption
 scene = mcrfpy.Scene("title_screen")
@@ -84,8 +84,10 @@ scene.children.append(title)
 
 ### Multiple Font Styles
 
+The engine ships one font, McRogueFace Mono. The font files in this example and the next are placeholders for your own.
+
 ```python
-# Load different fonts for different purposes
+# Load different fonts for different purposes (your own .ttf files)
 title_font = mcrfpy.Font("assets/fonts/fantasy.ttf")
 body_font = mcrfpy.Font("assets/fonts/readable.ttf")
 mono_font = mcrfpy.Font("assets/fonts/monospace.ttf")
@@ -137,7 +139,7 @@ caption = mcrfpy.Caption(text="Title", pos=(400, 50), font=FontManager.get("titl
 ### Error Handling
 
 ```python
-def load_font_safe(path, fallback_path="assets/fonts/default.ttf"):
+def load_font_safe(path, fallback_path="assets/McRogueFaceMono-Regular.ttf"):
     """Load a font with fallback."""
     try:
         return mcrfpy.Font(path)
@@ -145,14 +147,14 @@ def load_font_safe(path, fallback_path="assets/fonts/default.ttf"):
         print(f"Warning: Could not load font '{path}', using fallback")
         return mcrfpy.Font(fallback_path)
 
-# Usage
+# Usage (custom.ttf stands for your own font file)
 custom_font = load_font_safe("assets/fonts/custom.ttf")
 ```
 
 ### Debug Font Info
 
 ```python
-font = mcrfpy.Font("assets/fonts/DejaVuSansMono.ttf")
+font = mcrfpy.Font("assets/McRogueFaceMono-Regular.ttf")
 print(f"Loaded font: {font.family}")
 print(f"Source file: {font.source}")
 ```

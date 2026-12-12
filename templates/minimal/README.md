@@ -105,7 +105,7 @@ grid.entities.append(npc)
 
 ```python
 # Load a font and add a caption
-font = mcrfpy.Font("assets/JetbrainsMono.ttf")
+font = mcrfpy.Font("assets/McRogueFaceMono-Regular.ttf")
 status = mcrfpy.Caption(
     pos=(32, 10),
     text="Use arrow keys to move",

@@ -48,7 +48,7 @@ The text subsystem handles all text rendering through [Caption](../objects/Capti
 Fonts are loaded from TTF files:
 
 ```python
-font = mcrfpy.Font("assets/fonts/DejaVuSans.ttf")
+font = mcrfpy.Font("assets/McRogueFaceMono-Regular.ttf")
 ```
 
 ### Creating Captions
@@ -74,7 +74,7 @@ Textures load sprite sheets with a specified tile size:
 
 ```python
 # Load a 16x16 tile sprite sheet
-texture = mcrfpy.Texture("assets/sprites.png", 16, 16)
+texture = mcrfpy.Texture("assets/kenney_tinydungeon.png", 16, 16)
 ```
 
 ### Creating Sprites

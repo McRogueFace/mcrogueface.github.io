@@ -289,7 +289,7 @@ Ensure you call `entity.update_visibility()` after moving the player, and that t
 
 - McRogueFace game engine by jmccardle
 - Default tileset: Kenney's Tiny Dungeon (CC0)
-- Font: JetBrains Mono
+- Font: McRogueFace Mono (SIL Open Font License)
 
 ## License
 

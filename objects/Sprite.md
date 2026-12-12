@@ -24,7 +24,7 @@ scene = mcrfpy.Scene("demo")
 mcrfpy.current_scene = scene
 
 # Load a texture atlas (or use mcrfpy.default_texture)
-texture = mcrfpy.Texture("assets/sprites.png", 16, 16)
+texture = mcrfpy.Texture("assets/kenney_tinydungeon.png", 16, 16)
 
 # Create a sprite from the texture
 sprite = mcrfpy.Sprite(pos=(100, 100), texture=texture, sprite_index=42)

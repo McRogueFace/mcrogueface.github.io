@@ -390,7 +390,7 @@ for element in all_elements:
 
 ```python
 # Good: One texture, many sprites
-texture = mcrfpy.Texture("assets/sprites/all_sprites.png", 16, 16)
+texture = mcrfpy.Texture("assets/kenney_tinydungeon.png", 16, 16)
 for i in range(100):
     sprite = mcrfpy.Sprite(x=i * 20, y=0)
     sprite.texture = texture
