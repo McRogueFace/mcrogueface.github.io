@@ -6,11 +6,11 @@ mcrf:
     - Entity3D
   diataxis: reference
   source: generated
-  verified: 0.5.0
+  verified: 0.6.0
   verified_commit: ""
 ---
 
-# Entity3D
+# Entity3D {% include api_badge.html kind="changed" version="0.6.0" %}
 
 {% raw %}Entity3D(pos: tuple[int, int] | None = None, viewport: Viewport3D | None = None, rotation: float = 0.0, scale: float | tuple[float, float, float] | None = None, visible: bool = True, color: Color | tuple[int, int, int] | tuple[int, int, int, int] | str | None = None, pitch: float = 0.0, roll: float = 0.0, unlit: bool = False)
 
@@ -24,7 +24,7 @@ Keyword Args:
     rotation (float): Y-axis rotation in degrees. Default: 0
     scale (float or tuple): Scale factor. Default: 1.0
     visible (bool): Visibility state. Default: True
-    color (Color): Multiplies the model's vertex colours (white = unchanged); the placeholder cube's colour. Default: white
+    color (Color): Multiplies the model's vertex colours (white = unchanged). Default: white
     pitch (float): Nose-up tilt in degrees. Default: 0
     roll (float): Right-side-down tilt in degrees. Default: 0
     unlit (bool): Draw at full brightness, ignoring the light direction. Default: False
@@ -52,7 +52,7 @@ viewport.entities and has no grid position; to_world() gives where it is.{% endr
 
 | Property | Description |
 | --- | --- |
-| `anim_clip` | {% raw %}Current animation clip name (str). Set to play an animation.{% endraw %} |
+| `anim_clip` {% include api_badge.html kind="changed" version="0.6.0" %} | {% raw %}Current animation clip name (str). Set to play an animation. Empty, or a name with no clip, draws the model's rest pose.{% endraw %} |
 | `anim_frame` | {% raw %}Current animation frame number (int, read-only, approximate at 30fps).{% endraw %} |
 | `anim_loop` | {% raw %}Whether animation loops when it reaches the end (bool).{% endraw %} |
 | `anim_paused` | {% raw %}Whether animation playback is paused (bool).{% endraw %} |
@@ -60,12 +60,12 @@ viewport.entities and has no grid position; to_world() gives where it is.{% endr
 | `anim_time` | {% raw %}Current time position in animation (float, seconds).{% endraw %} |
 | `auto_animate` | {% raw %}Enable auto-play of walk/idle clips based on movement (bool).{% endraw %} |
 | `children` | {% raw %}Child entities (EntityCollection3D, read-only). A child draws with this entity, its world_x/y/z, rotation, pitch, roll and scale are relative to this entity, and hiding this entity hides it. An entity is in one viewport's entities or one parent's children, never both; appending moves it. Appending this entity or an ancestor raises ValueError.{% endraw %} |
-| `color` | {% raw %}Entity colour (Color). Multiplies the model's vertex colours (white = unchanged, the default); with no model, the placeholder cube's colour.{% endraw %} |
+| `color` {% include api_badge.html kind="changed" version="0.6.0" %} | {% raw %}Entity colour (Color). Multiplies the model's vertex colours (white = unchanged, the default); a model-less entity draws nothing.{% endraw %} |
 | `grid_pos` | {% raw %}Grid position (tuple[int, int]) as (x, z). Same as pos; a child has none, and reading or setting it raises RuntimeError.{% endraw %} |
 | `idle_clip` | {% raw %}Animation clip to play when entity is stationary (str).{% endraw %} |
 | `is_moving` | {% raw %}Whether entity is currently moving (bool, read-only).{% endraw %} |
-| `model` | {% raw %}3D model (Model3D \| None). If None, uses placeholder cube.{% endraw %} |
-| `move_speed` | {% raw %}Animation duration for movement in seconds per one-cell step (float), as Entity.move_speed in 2D. Must be finite and > 0. Default: 0.2 (5 cells per second).{% endraw %} |
+| `model` {% include api_badge.html kind="changed" version="0.6.0" %} | {% raw %}3D model (Model3D \| None). If None the entity draws nothing itself (its children still draw); use Model3D.cube() for a cube.{% endraw %} |
+| `move_speed` {% include api_badge.html kind="changed" version="0.6.0" %} | {% raw %}Animation duration for movement in seconds per one-cell step (float), as Entity.move_speed in 2D. Must be finite and >= 0; 0 is instant (a walk completes on the next update). Default: 0.2 (5 cells per second).{% endraw %} |
 | `name` | {% raw %}Entity name (str). Used for find() lookup.{% endraw %} |
 | `on_anim_complete` | {% raw %}Callback (Callable[..., Any] \| None) called as callback(entity, clip_name) when a non-looping animation ends. Set to None to clear.{% endraw %} |
 | `parent` | {% raw %}The entity whose children this one is in (Entity3D \| None, read-only). Set it by appending to parent.children.{% endraw %} |
@@ -78,7 +78,7 @@ viewport.entities and has no grid position; to_world() gives where it is.{% endr
 | `scale_y` | {% raw %}Y scale factor (float). Animatable.{% endraw %} |
 | `scale_z` | {% raw %}Z scale factor (float). Animatable.{% endraw %} |
 | `sprite_index` | {% raw %}Sprite index for billboard rendering (int). Animatable.{% endraw %} |
-| `unlit` | {% raw %}Draw at full brightness (bool, default False): ambient + light colour with no directional term, as billboards are, so lamps do not dim with light_dir; still fogged (#654). Applies to the model (every face) or the placeholder cube.{% endraw %} |
+| `unlit` {% include api_badge.html kind="changed" version="0.6.0" %} | {% raw %}Draw at full brightness (bool, default False): ambient + light colour with no directional term, as billboards are, so lamps do not dim with light_dir; still fogged (#654). Applies to the model (every face).{% endraw %} |
 | `viewport` | {% raw %}The viewport the entity draws in (Viewport3D \| None, read-only): the one whose entities hold it, or for a child its root ancestor's. None while not in one.{% endraw %} |
 | `visible` | {% raw %}Visibility state (bool). False also hides every child.{% endraw %} |
 | `walk_clip` | {% raw %}Animation clip to play when entity is moving (str).{% endraw %} |

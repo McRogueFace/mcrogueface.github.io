@@ -6,11 +6,11 @@ mcrf:
     - VoxelGrid
   diataxis: reference
   source: generated
-  verified: 0.5.0
+  verified: 0.6.0
   verified_commit: ""
 ---
 
-# VoxelGrid
+# VoxelGrid {% include api_badge.html kind="changed" version="0.6.0" %}
 
 {% raw %}VoxelGrid(size: tuple[int, int, int], cell_size: float = 1.0, pitch: float = 0.0, roll: float = 0.0)
 
@@ -22,7 +22,9 @@ where 0 is always air.
 
 Args:
     size: (width, height, depth) dimensions: a tuple or list of 3 positive ints. Immutable after creation.
-    cell_size: World units per voxel. Default 1.0.
+        Each is at most 16384 and width * height * depth at most 268435456 (2**28),
+        else ValueError. load() and from_bytes() apply the same limits.
+    cell_size: World units per voxel: a positive finite number. Default 1.0.
     pitch: Initial nose-up tilt in degrees. Default 0.
     roll: Initial right-side-down tilt in degrees. Default 0.
 
@@ -50,6 +52,7 @@ Example:
 | --- | --- |
 | `cell_size` | {% raw %}World units per voxel (float, read-only).{% endraw %} |
 | `depth` | {% raw %}Grid depth (Z dimension) (int, read-only).{% endraw %} |
+| `gpu_upload_count` {% include api_badge.html kind="added" version="0.5.1-dev" %} | {% raw %}Times this grid's mesh was uploaded to the GPU (int, read-only). A grid drawn as a voxel layer uploads once, then once per frame in which it is drawn after its voxels changed; moving, rotating or just drawing it uploads nothing.{% endraw %} |
 | `greedy_meshing` | {% raw %}Enable greedy meshing optimization (bool): reduces vertex count for uniform regions.{% endraw %} |
 | `height` | {% raw %}Grid height (Y dimension) (int, read-only).{% endraw %} |
 | `material_count` | {% raw %}Number of materials in the palette (int, read-only).{% endraw %} |
@@ -149,7 +152,7 @@ Args:
     height: cylinder height in voxels
     material: material ID (0-255){% endraw %}
 
-### `fill_noise(min_coord: tuple[int, int, int], max_coord: tuple[int, int, int], material: int, threshold: float = 0.5, scale: float = 0.1, seed: int = 0) -> None`
+### `fill_noise(min_coord: tuple[int, int, int], max_coord: tuple[int, int, int], material: int, threshold: float = 0.5, scale: float = 0.1, seed: int = 0) -> None` {% include api_badge.html kind="changed" version="0.6.0" %}
 
 {% raw %}fill_noise(min_coord: tuple[int, int, int], max_coord: tuple[int, int, int], material: int, threshold: float = 0.5, scale: float = 0.1, seed: int = 0) -> None
 
@@ -161,7 +164,10 @@ Args:
     material: material ID for solid areas
     threshold: noise threshold (0-1, higher = more solid)
     scale: noise scale (smaller = larger features)
-    seed: random seed (0 for default){% endraw %}
+    seed: random seed (0 for default)
+
+Raises:
+    ValueError: scale is not finite or above 65536 in magnitude, or threshold is NaN.{% endraw %}
 
 ### `fill_sphere(center: tuple[int, int, int], radius: int, material: int, /) -> None`
 
@@ -174,7 +180,7 @@ Args:
     radius: sphere radius in voxels
     material: material ID (0-255, use 0 to carve){% endraw %}
 
-### `from_bytes(data: bytes, /) -> bool`
+### `from_bytes(data: bytes, /) -> bool` {% include api_badge.html kind="changed" version="0.6.0" %}
 
 {% raw %}from_bytes(data: bytes, /) -> bool
 
@@ -184,9 +190,13 @@ Args:
     data: bytes object containing serialized grid data
 
 Returns:
-    True on success, False on failure.
+    True. Failure raises; it never returns False.
 
-Note: This replaces the current grid data entirely.{% endraw %}
+Raises:
+    ValueError: the data is not a valid voxel grid (see load()).
+
+Note: This replaces the current grid data entirely. A failed load leaves the
+grid unchanged.{% endraw %}
 
 ### `get(x: int, y: int, z: int, /) -> int`
 
@@ -205,7 +215,7 @@ Get material properties by ID.
 Returns dict with keys: name, color, sprite_index, transparent, path_cost.
 ID 0 returns the implicit air material.{% endraw %}
 
-### `load(path: str, /) -> bool`
+### `load(path: str, /) -> bool` {% include api_badge.html kind="changed" version="0.6.0" %}
 
 {% raw %}load(path: str, /) -> bool
 
@@ -215,10 +225,16 @@ Args:
     path: File path to load from
 
 Returns:
-    True on success, False on failure.
+    True. Failure raises; it never returns False.
+
+Raises:
+    OSError: the file cannot be read.
+    ValueError: the file is not a valid voxel grid (bad signature or version,
+        dimensions outside the limits of VoxelGrid(), truncated, or voxel data
+        that does not fill the grid exactly). The message names the file.
 
 Note: This replaces the current grid data entirely, including
-dimensions and material palette.{% endraw %}
+dimensions and material palette. A failed load leaves the grid unchanged.{% endraw %}
 
 ### `paste_region(region: VoxelRegion, position: tuple[int, int, int], skip_air: bool = True) -> None`
 

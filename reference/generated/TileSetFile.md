@@ -6,11 +6,11 @@ mcrf:
     - TileSetFile
   diataxis: reference
   source: generated
-  verified: 0.5.0
+  verified: 0.6.0
   verified_commit: ""
 ---
 
-# TileSetFile
+# TileSetFile {% include api_badge.html kind="changed" version="0.6.0" %}
 
 {% raw %}TileSetFile(path: str)
 
@@ -21,6 +21,11 @@ Wang sets, and texture creation.
 
 Args:
     path: Path to the .tsx or .tsj tileset file.
+
+Raises:
+    OSError: the file cannot be read or is not a valid tileset (negative geometry,
+        a Wang id that is not 8 values in 0..255, a malformed number). The message
+        names the file and the problem.
 
 Properties:
     name (str, read-only): Tileset name.

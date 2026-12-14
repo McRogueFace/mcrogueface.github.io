@@ -6,7 +6,7 @@ mcrf:
     - MeshLayer
   diataxis: reference
   source: generated
-  verified: 0.5.0
+  verified: 0.6.0
   verified_commit: ""
 ---
 
@@ -45,6 +45,9 @@ Example:
 
 | Property | Description |
 | --- | --- |
+| `chunk_count` {% include api_badge.html kind="added" version="0.5.1-dev" %} | {% raw %}Chunks the terrain splits into with the current chunk_size (int, read-only). 0 with no terrain, a plane, or chunk_size 0.{% endraw %} |
+| `chunk_size` {% include api_badge.html kind="added" version="0.5.1-dev" %} | {% raw %}Terrain chunk size in cells per chunk side (int, default 16). build_terrain geometry is drawn as a grid of chunks so chunks outside the camera frustum can be skipped. 0 draws the whole terrain in one call (no chunks, no culling). Takes effect on the next render; the picture does not change. Negative raises ValueError, a non-int TypeError.{% endraw %} |
+| `culling` {% include api_badge.html kind="added" version="0.5.1-dev" %} | {% raw %}Whether terrain chunks outside the camera frustum are skipped (bool, default True). False draws every chunk. Does not affect mesh instances.{% endraw %} |
 | `mesh_count` | {% raw %}Model3D instances on the layer (int, read-only).{% endraw %} |
 | `name` | {% raw %}Layer name (str, read-only). Used for Viewport3D.layer(name) lookup.{% endraw %} |
 | `sprite_sheet_layout` | {% raw %}How the texture divides into sprites for apply_texture_ranges (tuple \| None). None until set. Changing it does not touch the UVs already written: call apply_texture_ranges again after a layout change. Set a 2-sequence of positive ints; anything else raises (ValueError for non-positive counts or the wrong length, TypeError for non-ints). The layout must fit the texture: more columns than the texture is wide, or more rows than it is tall, raises ValueError when ranges are applied.{% endraw %} |

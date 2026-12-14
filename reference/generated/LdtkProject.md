@@ -6,11 +6,11 @@ mcrf:
     - LdtkProject
   diataxis: reference
   source: generated
-  verified: 0.5.0
+  verified: 0.6.0
   verified_commit: ""
 ---
 
-# LdtkProject
+# LdtkProject {% include api_badge.html kind="changed" version="0.6.0" %}
 
 {% raw %}LdtkProject(path: str)
 
@@ -21,6 +21,14 @@ levels, and enum definitions.
 
 Args:
     path: Path to the .ldtk project file.
+
+Raises:
+    OSError: the file cannot be read or is not a valid project. The message names
+        the file and the problem. A project is refused, never partly loaded, when an
+        auto-rule's size is not a positive odd number or its pattern does not have
+        size x size values, when an IntGrid layer does not have width x height
+        values, when a tile has no position, or when a number is malformed or out
+        of range.
 
 Properties:
     version (str, read-only): LDtk JSON format version.

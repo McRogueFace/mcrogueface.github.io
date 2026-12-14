@@ -6,7 +6,7 @@ mcrf:
     - Circle
   diataxis: reference
   source: generated
-  verified: 0.5.0
+  verified: 0.6.0
   verified_commit: ""
 ---
 

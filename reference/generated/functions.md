@@ -6,7 +6,7 @@ mcrf:
     - Module Functions
   diataxis: reference
   source: generated
-  verified: 0.5.0
+  verified: 0.6.0
   verified_commit: ""
 ---
 
@@ -134,7 +134,7 @@ Note:
     Example: find_all('enemy*') finds all elements starting with 'enemy', find_all('*_button') finds all elements ending with '_button'
 {% endraw %}
 
-## `mcrfpy.get_metrics() -> dict`
+## `mcrfpy.get_metrics() -> dict` {% include api_badge.html kind="changed" version="0.5.1-dev" %}
 
 {% raw %}get_metrics() -> dict
 
@@ -142,7 +142,7 @@ Get current performance metrics.
 
 
 Returns:
-    dict: Performance data with keys: frame_time (last frame duration in MILLISECONDS), avg_frame_time (rolling mean frame time over the last 60 frames, in milliseconds), fps (frames per second, derived from avg_frame_time -- a rolling average, not an instantaneous rate), draw_calls (number of draw calls), ui_elements (total UI element count), visible_elements (visible element count), current_frame (frame counter), runtime (WALL-CLOCK seconds since engine start), simulation_time_ms (SIMULATED milliseconds, the deterministic counter advanced only by step()/advance() and the clock headless timers run on), grid_render_time (grid rendering time in ms), entity_render_time (entity rendering time in ms), fov_overlay_time (FOV overlay rendering time in ms), python_time (Python script execution time in ms), animation_time (animation processing time in ms), grid_cells_rendered (grid cell draws this frame, counted per layer), grid_chunks_repainted (layer chunk textures repainted this frame, counted per layer), entities_rendered (number of entities drawn this frame), total_entities (total entity count across all rendered grids), audio_sources (Sound and Music objects alive), audio_playing (those the engine is keeping alive because they are playing), lock_waiting (threads blocked in mcrfpy.lock() right now), lock_windows (safe windows opened since start: one per frame that had a waiter), lock_admissions (mcrfpy.lock() holders admitted since start; nested acquires excluded). The lock_* values are live, and are counts, so contention can be checked without a clock
+    dict: Performance data with keys: frame_time (last frame duration in MILLISECONDS), avg_frame_time (rolling mean frame time over the last 60 frames, in milliseconds), fps (frames per second, derived from avg_frame_time -- a rolling average, not an instantaneous rate), draw_calls (number of draw calls), ui_elements (total UI element count), visible_elements (visible element count), current_frame (frame counter), runtime (WALL-CLOCK seconds since engine start), simulation_time_ms (SIMULATED milliseconds, the deterministic counter advanced only by step()/advance() and the clock headless timers run on), grid_render_time (grid rendering time in ms), entity_render_time (entity rendering time in ms), fov_overlay_time (FOV overlay rendering time in ms), python_time (Python script execution time in ms), animation_time (animation processing time in ms), grid_cells_rendered (grid cell draws this frame, counted per layer), grid_chunks_repainted (layer chunk textures repainted this frame, counted per layer), mesh_terrain_draws / mesh_chunks_total / mesh_chunks_visible / mesh_chunks_culled (3D heightmap terrain draw calls and chunks considered, drawn and frustum-culled this frame, summed over every Viewport3D; Viewport3D.terrain_stats has one viewport's), entities_rendered (number of entities drawn this frame), total_entities (total entity count across all rendered grids), audio_sources (Sound and Music objects alive), audio_playing (those the engine is keeping alive because they are playing), voxel_uploads (voxel layer vertex uploads to the GPU since start: one per VoxelGrid per mesh change, none for an unchanged grid), voxel_upload_bytes (vertex bytes those uploads carried), voxel_buffer_reallocations (those uploads that had to allocate larger buffer storage; the rest overwrote the existing buffer), voxel_grids_drawn (voxel grid draw calls since start), lock_waiting (threads blocked in mcrfpy.lock() right now), lock_windows (safe windows opened since start: one per frame that had a waiter), lock_admissions (mcrfpy.lock() holders admitted since start; nested acquires excluded). The lock_* values are live, and are counts, so contention can be checked without a clock
 
 Note:
     All per-frame counters and timing breakdowns describe the last COMPLETED frame. Python callbacks run before the frame is rendered, so the in-progress frame's values are not available yet; frame_time, fps, runtime, simulation_time_ms and current_frame are live.

@@ -6,7 +6,7 @@ mcrf:
     - Viewport3D
   diataxis: reference
   source: generated
-  verified: 0.5.0
+  verified: 0.6.0
   verified_commit: ""
 ---
 
@@ -83,6 +83,7 @@ Keyword Args:
 | `pos` | {% raw %}Position (Vector) as (x, y). Set with a Vector or an (x, y) tuple.{% endraw %} |
 | `render_resolution` | {% raw %}Internal render resolution (tuple[int, int]) as (width, height). Lower values for PS1 effect. Any 2-sequence of ints is accepted on set.{% endraw %} |
 | `size` | {% raw %}Display size (Vector) as (width, height). Set with a Vector or a (w, h) tuple.{% endraw %} |
+| `terrain_stats` {% include api_badge.html kind="added" version="0.5.1-dev" %} | {% raw %}Terrain chunk statistics of this viewport's last render (dict, read-only): 'draws' (terrain draw calls), 'chunks_total', 'chunks_visible', 'chunks_culled'. Counts heightmap terrain only (build_terrain); a viewport that drew no terrain reports zeros. mcrfpy.get_metrics() has the per-frame sum over all viewports as mesh_terrain_draws / mesh_chunks_*.{% endraw %} |
 | `visible` | {% raw %}Whether the object is visible (bool). Invisible objects are not rendered or clickable.{% endraw %} |
 | `w` | {% raw %}Display width in pixels (float).{% endraw %} |
 | `x` | {% raw %}X position in pixels (float).{% endraw %} |
@@ -90,6 +91,17 @@ Keyword Args:
 | `z_index` | {% raw %}Z-order for rendering (lower values rendered first). Automatically triggers scene resort when changed.{% endraw %} |
 
 ## Methods
+
+### `_debug_cull_stats() -> tuple[int, int]` {% include api_badge.html kind="added" version="0.6.0" %}
+
+{% raw %}_debug_cull_stats() -> tuple[int, int]
+
+Diagnostic: last rendered frame's entity frustum-culling counts, (entities bounds-tested, entities culled). For tests: it is how culling itself is verified, since off-screen geometry rasterizes to nothing whether or not culling runs. Entity pass only; billboards not counted.
+
+
+Returns:
+    (considered, culled) from the last frame this viewport rendered
+{% endraw %}
 
 ### `add_billboard(billboard: Billboard) -> None`
 

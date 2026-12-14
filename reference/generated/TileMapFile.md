@@ -6,11 +6,11 @@ mcrf:
     - TileMapFile
   diataxis: reference
   source: generated
-  verified: 0.5.0
+  verified: 0.6.0
   verified_commit: ""
 ---
 
-# TileMapFile
+# TileMapFile {% include api_badge.html kind="changed" version="0.6.0" %}
 
 {% raw %}TileMapFile(path: str)
 
@@ -21,6 +21,14 @@ object layers, and GID resolution.
 
 Args:
     path: Path to the .tmx or .tmj map file.
+
+Raises:
+    OSError: the file (or a tileset it references) cannot be read or is not a valid
+        map. The message names the file and the problem. A map is refused, never
+        partly loaded, when a tile layer does not have exactly width x height tiles,
+        when it uses something the loader does not read (base64 or compressed tile
+        data, infinite maps, embedded tilesets), or when a number is malformed or
+        out of range.
 
 Properties:
     width (int, read-only): Map width in tiles.

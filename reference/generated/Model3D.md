@@ -6,7 +6,7 @@ mcrf:
     - Model3D
   diataxis: reference
   source: generated
-  verified: 0.5.0
+  verified: 0.6.0
   verified_commit: ""
 ---
 
@@ -95,20 +95,26 @@ Raises:
     ValueError: segments < 3, or radius or height not finite and > 0
 {% endraw %}
 
-### `from_mesh(vertices: Sequence[tuple[float, float, float]], faces: Sequence[Sequence[int]], *, face_colors: Color | tuple[int, int, int] | tuple[int, int, int, int] | str | None | Sequence[Color | tuple[int, int, int] | tuple[int, int, int, int] | str] = None, vertex_colors: Sequence[Color | tuple[int, int, int] | tuple[int, int, int, int] | str] | None = None, uvs: Sequence[Sequence[tuple[float, float]] | None] | None = None, smooth: bool = False, unlit: bool | Sequence[bool] | None = None, texture: Texture | None = None, name: str = 'mesh') -> Model3D`
+### `from_mesh(vertices: Sequence[tuple[float, float, float]] | Buffer, faces: Sequence[Sequence[int]] | Buffer, *, face_colors: Color | tuple[int, int, int] | tuple[int, int, int, int] | str | None | Sequence[Color | tuple[int, int, int] | tuple[int, int, int, int] | str] = None, vertex_colors: Sequence[Color | tuple[int, int, int] | tuple[int, int, int, int] | str] | None = None, uvs: Sequence[Sequence[tuple[float, float]] | None] | None = None, normals: Sequence[tuple[float, float, float]] | Buffer | None = None, smooth: bool = False, unlit: bool | Sequence[bool] | None = None, texture: Texture | None = None, name: str = 'mesh') -> Model3D` {% include api_badge.html kind="changed" version="0.6.0" %}
 
 *classmethod*
 
-{% raw %}from_mesh(vertices: Sequence[tuple[float, float, float]], faces: Sequence[Sequence[int]], *, face_colors: Color | tuple[int, int, int] | tuple[int, int, int, int] | str | None | Sequence[Color | tuple[int, int, int] | tuple[int, int, int, int] | str] = None, vertex_colors: Sequence[Color | tuple[int, int, int] | tuple[int, int, int, int] | str] | None = None, uvs: Sequence[Sequence[tuple[float, float]] | None] | None = None, smooth: bool = False, unlit: bool | Sequence[bool] | None = None, texture: Texture | None = None, name: str = 'mesh') -> Model3D
+{% raw %}from_mesh(vertices: Sequence[tuple[float, float, float]] | Buffer, faces: Sequence[Sequence[int]] | Buffer, *, face_colors: Color | tuple[int, int, int] | tuple[int, int, int, int] | str | None | Sequence[Color | tuple[int, int, int] | tuple[int, int, int, int] | str] = None, vertex_colors: Sequence[Color | tuple[int, int, int] | tuple[int, int, int, int] | str] | None = None, uvs: Sequence[Sequence[tuple[float, float]] | None] | None = None, normals: Sequence[tuple[float, float, float]] | Buffer | None = None, smooth: bool = False, unlit: bool | Sequence[bool] | None = None, texture: Texture | None = None, name: str = 'mesh') -> Model3D
 
-Build a model from vertex positions and faces. The given coordinates are in the model's own space: their origin is the pivot it is placed, rotated and scaled about. A face is 3 or more vertex indices: a planar, convex polygon, fan-triangulated from its first corner. Counter-clockwise seen from outside is the front; back faces are culled (not drawn), so a face seen from behind is invisible: add it again reversed for a two-sided card. Every face gets its own vertices (vertex_count is the total number of face corners).
+Build a model from vertex positions and faces. The given coordinates are in the model's own space: their origin is the pivot it is placed, rotated and scaled about. A face is 3 or more vertex indices: a planar, convex polygon, fan-triangulated from its first corner. Counter-clockwise seen from outside is the front; back faces are culled (not drawn).
 
+
+See also: Building models from data (docs/3D_SYSTEM_GUIDE.md)
+
+Note:
+    Bulk input: vertices, normals and faces may be C-contiguous buffers; float64 and integer formats are converted by value, with the same finite and range checks as the sequence path. face_colors, vertex_colors and uvs take sequences only.
 Args:
-    vertices: (x, y, z) per vertex, finite numbers
-    faces: per face, a sequence of 3+ indices into vertices
+    vertices: (x, y, z) per vertex, finite numbers: anything with __float__ or __index__ (int, float, bool, numpy scalars)
+    faces: per face, a sequence of 3+ indices into vertices: ints or anything with __index__ (numpy integers; a float is a TypeError)
     face_colors: one colour for every face, or one per face. Not with vertex_colors. Default white
     vertex_colors: one colour per vertex, interpolated across faces. Not with face_colors
     uvs: per face, one (u, v) per corner, 0..1 across the whole texture with (0, 0) its top-left pixel (v runs down like image rows), or None for a face drawn untextured. Values outside 0..1 clamp to the edge texels
+    normals: one (x, y, z) per vertex, finite and not zero (normalized for you), used for lighting instead of the computed normals; interpolated across a face. Length must equal vertices. Not with smooth=True (ValueError: smooth computes normals); smooth=False is fine. Does not change which side of a face is the front (winding)
     smooth: False: flat shading, each face lit by its own normal. True: a vertex's normal is the area-weighted average of the faces using it (a corner whose faces cancel, back to back, keeps its face's normal)
     unlit: True for every face, or one bool per face: those faces draw at full brightness (ambient + light colour, as billboards), whatever the light direction; still fogged
     texture: a Texture sampled (nearest) on the faces with uvs; needs uvs. The texel colour multiplies the face/vertex colour and the per-draw tint (add_mesh color=, Entity3D.color)
@@ -118,7 +124,7 @@ Returns:
     a new Model3D. Bounds cover the vertices the faces use. Lit/unlit and textured/untextured faces become separate submeshes (mesh_count)
 
 Raises:
-    TypeError: a value of the wrong type; IndexError: an index out of range; ValueError: wrong lengths, fewer than 3 corners, a repeated index, non-finite numbers, a zero-area, non-planar (a corner farther than 1e-3 x the face's longest edge from its plane) or non-convex face (including a corner collinear with the first, which leaves an empty fan triangle), both colour arguments, or a texture without uvs. The message names the offending index
+    TypeError: a value of the wrong type or a buffer of the wrong format; IndexError: an index out of range; ValueError: wrong lengths (a buffer not a multiple of 3, normals not one per vertex), a zero normal, normals together with smooth=True, fewer than 3 corners, a repeated index, non-finite numbers, a zero-area, non-planar (a corner farther than 1e-3 x the face's longest edge from its plane) or non-convex face (including a corner collinear with the first, which leaves an empty fan triangle), both colour arguments, or a texture without uvs. The message names the offending index
 {% endraw %}
 
 ### `plane(width: float = 1.0, depth: float = 1.0, segments: int = 1, color: Color | tuple[int, int, int] | tuple[int, int, int, int] | str | None = None) -> Model3D`

@@ -6,7 +6,7 @@ mcrf:
     - Entity
   diataxis: reference
   source: generated
-  verified: 0.5.0
+  verified: 0.6.0
   verified_commit: ""
 ---
 
@@ -62,7 +62,7 @@ Attributes:
 | `grid_x` | {% raw %}Integer X cell coordinate (int). Canonical; matches grid_pos. Setting it teleports (draw_pos snaps to the cell). Accepts an int or a float, which is floored (5.7 -> 5); nan/inf raises ValueError, a value outside int range OverflowError.{% endraw %} |
 | `grid_y` | {% raw %}Integer Y cell coordinate (int). Canonical; matches grid_pos. Setting it teleports (draw_pos snaps to the cell). Accepts an int or a float, which is floored (5.7 -> 5); nan/inf raises ValueError, a value outside int range OverflowError.{% endraw %} |
 | `labels` | {% raw %}String labels for collision and targeting (frozenset). Assign any iterable of strings to replace all labels.{% endraw %} |
-| `move_speed` | {% raw %}Animation duration for behavior movement in seconds (float). 0 = instant. Default: 0.15.{% endraw %} |
+| `move_speed` {% include api_badge.html kind="changed" version="0.6.0" %} | {% raw %}Animation duration for behavior movement in seconds (float). Must be finite and >= 0; 0 = instant. Default: 0.15.{% endraw %} |
 | `name` | {% raw %}Entity name for lookup (str).{% endraw %} |
 | `opacity` | {% raw %}Render opacity (float). 0.0 = fully transparent, 1.0 = fully opaque.{% endraw %} |
 | `perspective_map` | {% raw %}Per-entity FOV memory (DiscreteMap). 3-state values per cell: 0=unknown, 1=discovered, 2=visible. Lazy-allocated on first access once entity has a grid; returns None otherwise. The returned DiscreteMap is a live reference. Assigning a DiscreteMap replaces the entity's memory (e.g. loading a saved perspective via from_bytes); size must match the grid or ValueError is raised, and the next updateVisibility() demotes any loaded visible cells to discovered before recomputing FOV. Assign None to clear. Note: updateVisibility() only auto-demotes visible cells the engine itself promoted; if you write 2 (visible) into the live map by hand at a cell outside the entity's current FOV, it will not be auto-demoted -- use 1 (discovered) to reveal remembered cells, or assign a whole map to set arbitrary state.{% endraw %} |
